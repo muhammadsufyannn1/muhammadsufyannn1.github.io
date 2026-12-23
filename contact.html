@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Sufyan</title>
+  <meta name="description" content="Send a message to Muhammad Sufyan, a web developer who is still learning.">
+  <link rel="icon" href="images/favicon.png" type="image/png">
+
+  <!-- Ask for the font early, because the giant headlines depend on it. -->
+  <link rel="preload" href="fonts/Archivo-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- "defer" makes the script wait until the HTML has been read. -->
+  <script src="js/main.js" defer></script>
+</head>
+<body class="page-marigold">
+  <!-- Keyboard users can jump past the menu with this link. -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <p class="site-id"><a href="index.html">Sufyan</a></p>
+    <nav aria-label="Main">
+      <!-- aria-current tells screen readers, and our CSS, which page this is. -->
+      <ul class="site-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <h1 class="fit"><span class="headline word-say">Say</span> <span class="headline word-say">hello</span></h1>
+    </section>
+
+    <section class="contact-body">
+      <!-- TO DO: add your public email, then remove these comment marks.
+      <p class="contact-email">
+        <a href="mailto:YOUR_EMAIL">YOUR_EMAIL</a>
+        <button type="button" data-copy="YOUR_EMAIL">Copy email</button>
+        <span role="status"></span>
+      </p>
+      -->
+
+      <!-- Messages go to Formspree, which emails them to me.
+           The code after /f/ is the form's public ID, not a password. -->
+      <form class="contact-form" action="https://formspree.io/f/mvkrvwed" method="post">
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+          <p class="error" id="name-error"></p>
+        </div>
+        <div class="field">
+          <label for="email">Your email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+          <p class="error" id="email-error"></p>
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" required aria-describedby="message-error"></textarea>
+          <p class="error" id="message-error"></p>
+        </div>
+        <button type="submit">Send message</button>
+        <!-- role="status" makes screen readers announce the result. -->
+        <p class="form-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><a href="https://github.com/muhammadsufyannn1">GitHub</a></p>
+    <p>Muhammad Sufyan, 2026</p>
+  </footer>
+</body>
+</html>
