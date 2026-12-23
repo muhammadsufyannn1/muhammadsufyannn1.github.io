@@ -68,7 +68,8 @@ function startNameEffect(name) {
     const wanted = row.map((letter) => {
       if (!pointer) return letter.rest;
       const dx = (pointer.x - letter.x) / reach;
-      const dy = (pointer.y - letter.y) / reach;
+      // data-flat: only the sideways distance counts (used for tall panels).
+      const dy = "flat" in name.dataset ? 0 : (pointer.y - letter.y) / reach;
       const nearness = Math.exp(-(dx * dx + dy * dy)); // 1 = touching, 0 = far
       return letter.rest + STRENGTH * nearness;
     });
@@ -235,4 +236,96 @@ if (form) {
     }
     button.disabled = false;
   });
+}
+
+/* ---------- The three working posters on Home ---------- */
+if (document.querySelector(".tools")) startWorkingPosters();
+
+function startWorkingPosters() {
+  /* ---------- HTML: show this poster's own code ---------- */
+  const codeButton = document.querySelector("#show-code");
+  const code = document.querySelector("#code");
+
+  // Read the first lines of the poster before we change anything in it.
+  const poster = document.querySelector("#html-poster");
+  code.textContent = [
+    '<article id="html-poster">',
+    "  " + "<h2>" + poster.querySelector("h2").textContent + "</h2>",
+    "  " + "<p>" + poster.querySelector("p").textContent + "</p>",
+    "  " + "<button>" + codeButton.textContent + "</button>",
+    "</article>",
+  ].join("\n");
+
+  codeButton.hidden = false;
+  codeButton.addEventListener("click", () => {
+    const open = code.hidden;
+    code.hidden = !open;
+    codeButton.setAttribute("aria-expanded", open);
+    codeButton.textContent = open ? "Hide the code" : "Show the code";
+  });
+
+  /* ---------- CSS: two sliders change one word ---------- */
+  const word = document.querySelector("#css-word");
+  document.querySelector(".sliders").hidden = false;
+
+  function connectSlider(id, property) {
+    const slider = document.getElementById(id);
+    const output = document.getElementById(id + "-value");
+    const update = () => {
+      word.style.setProperty(property, slider.value);
+      output.textContent = slider.value;
+    };
+    slider.addEventListener("input", update);
+    update();
+  }
+
+  connectSlider("width", "--w");
+  connectSlider("weight", "--g");
+
+  /* ---------- JavaScript: draw a new poster ---------- */
+  const COLORS = ["#EDEBE6", "#16150F", "#D9381E", "#35332B"];
+  const drawing = document.querySelector("#drawing");
+  const posterButton = document.querySelector("#new-poster");
+
+  const pick = (list) => list[Math.floor(Math.random() * list.length)];
+
+  // Each function returns one shape that fills a square of the given size.
+  const SHAPES = [
+    (x, y, s, c) => `<circle cx="${x + s / 2}" cy="${y + s / 2}" r="${s / 2}" fill="${c}"/>`,
+    (x, y, s, c) => `<path d="M${x} ${y}h${s}a${s} ${s} 0 0 1 ${-s} ${s}z" fill="${c}"/>`,
+    (x, y, s, c) => `<path d="M${x + s} ${y + s}h${-s}a${s} ${s} 0 0 1 ${s} ${-s}z" fill="${c}"/>`,
+    (x, y, s, c) => `<path d="M${x} ${y + s / 2}a${s / 2} ${s / 2} 0 0 1 ${s} 0z" fill="${c}"/>`,
+    (x, y, s, c) => `<path d="M${x} ${y + s}L${x + s} ${y}v${s}z" fill="${c}"/>`,
+    (x, y, s, c) => `<rect x="${x}" y="${y}" width="${s / 2}" height="${s}" fill="${c}"/>`,
+  ];
+
+  function drawPoster() {
+    // One big shape on one side, small shapes in the squares that are left.
+    const big = pick([0, 1, 2, 3]);
+    let shapes = "";
+
+    function square(x, y, size) {
+      const back = pick(COLORS);
+      const front = pick(COLORS.filter((color) => color !== back));
+      shapes += `<rect x="${x}" y="${y}" width="${size}" height="${size}" fill="${back}"/>`;
+      shapes += pick(SHAPES)(x, y, size, front);
+    }
+
+    const bigX = big % 2 ? 133.4 : 0;
+    const bigY = big > 1 ? 133.4 : 0;
+    for (let row = 0; row < 3; row++) {
+      for (let column = 0; column < 3; column++) {
+        const x = column * 133.4;
+        const y = row * 133.4;
+        const covered = x >= bigX && x < bigX + 266 && y >= bigY && y < bigY + 266;
+        if (!covered) square(x, y, 133.4);
+      }
+    }
+    square(bigX, bigY, 266.8);
+    drawing.innerHTML = shapes;
+  }
+
+  posterButton.hidden = false;
+  posterButton.addEventListener("click", drawPoster);
+  drawPoster();
 }
