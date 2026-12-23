@@ -1,0 +1,638 @@
+/* ---------- 1. Font ----------
+   One variable font file holds every weight (100 to 900)
+   and every width (62% to 125%). */
+@font-face {
+  font-family: "Archivo";
+  src: url("../fonts/Archivo-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+/* ---------- 2. Variables ----------
+   Change a value here and it changes everywhere. */
+:root {
+  --paper: #EDEBE6;
+  --ink: #16150F;
+  --accent: #D9381E; /* very large type and shapes only */
+  --marigold: #F2B632;
+  --sky: #A9C9E8;
+  --green: #1F5B3F;
+  --pink: #F0B8C4;
+
+  --font: "Archivo", "Arial Narrow", Arial, sans-serif;
+
+  --text: 1.125rem;  /* 18px */
+  --small: 1rem;     /* 16px */
+
+  --edge: clamp(1rem, 2.2vw, 2.5rem); /* space at the sides of the page */
+  --gap: clamp(1rem, 1.7vw, 1.5rem);  /* space between grid columns */
+  --header: 4.25rem; /* height of the header */
+}
+
+/* ---------- 3. Basics ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--text);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+/* Links swap to a solid block on hover: quick, flat, easy to see. */
+a {
+  color: inherit;
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 2px;
+  transition: background-color 120ms, color 120ms;
+}
+
+a:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* A clear outline for people who move around with the keyboard. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Hidden from the eye, still read aloud by screen readers. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Sits above the page until the Tab key brings it in. */
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  padding: 0.75rem var(--edge);
+  background: var(--ink);
+  color: var(--paper);
+  transform: translateY(-110%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* ---------- 4. Header ---------- */
+.site-header {
+  display: flex;
+  flex-wrap: wrap; /* on phones the links drop to a second row */
+  justify-content: space-between;
+  gap: 0 2rem;
+  padding: 0.75rem var(--edge);
+  font-size: var(--small);
+}
+
+.site-id {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.site-id a {
+  font-weight: 700;
+}
+
+.site-nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.site-header a {
+  display: inline-block;
+  padding-block: 0.625rem; /* makes a taller target for thumbs */
+  text-decoration: none;
+}
+
+.site-header a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+@media (max-width: 639px) {
+  :root {
+    --header: 7rem;
+  }
+
+  .site-header nav {
+    flex-basis: 100%; /* the four links always get their own row */
+  }
+}
+
+/* ---------- 5. Shared pieces ---------- */
+
+/* Lets big words be sized from this box: 1cqi = 1% of its width. */
+.fit {
+  container-type: inline-size;
+}
+
+.headline {
+  display: block;
+  font-size: clamp(3rem, calc(var(--fit) * 1cqi), 80rem);
+  font-variation-settings: "wdth" 70, "wght" 820;
+  line-height: 0.78;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.large {
+  font-size: clamp(1.375rem, 2.1vw, 1.875rem);
+  line-height: 1.35;
+}
+
+/* Project posters: one flat color each. */
+.poster {
+  background: var(--poster);
+  color: var(--poster-text, var(--ink));
+}
+
+.poster-sky { --poster: var(--sky); }
+.poster-marigold { --poster: var(--marigold); }
+.poster-pink { --poster: var(--pink); }
+.poster-green { --poster: var(--green); --poster-text: var(--paper); }
+
+/* Screenshots grow slightly on hover. The box hides what spills over. */
+.shot {
+  display: block;
+  overflow: hidden;
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 300ms ease-out;
+}
+
+.shot:hover img {
+  transform: scale(1.03);
+}
+
+.page-head {
+  padding: clamp(1.5rem, 3vw, 2.5rem) var(--edge) 0;
+}
+
+.page-intro {
+  margin-top: 1.75rem;
+}
+
+.site-footer {
+  container-type: inline-size;
+  padding: clamp(6rem, 14vw, 12rem) var(--edge) 1.5rem;
+  font-size: var(--small);
+}
+
+.footer-big {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  font-size: clamp(4rem, 17cqi, 18rem);
+  font-variation-settings: "wdth" 70, "wght" 820;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+/* ---------- 6. Home: the name poster ---------- */
+.name-poster {
+  /* One full screen, minus the header. svh ignores the moving address bar on phones. */
+  min-height: calc(100vh - var(--header));
+  min-height: calc(100svh - var(--header));
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* the empty space goes above the name */
+  padding: 3rem var(--edge) clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.name-poster h1 {
+  margin-block: 1.25rem 1.75rem;
+}
+
+.name {
+  display: block;
+  color: var(--accent);
+  font-size: clamp(8rem, 65.7cqi, 40rem);
+  line-height: 0.7; /* about the height of a capital, so no spare space */
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.name-half {
+  --t: 0.2;
+  display: block;
+  margin-left: -0.03em; /* pulls the S flush with the text above it */
+}
+
+/* Y, A and N are naturally wider, so on phones they start narrower. */
+.name-half + .name-half {
+  --t: 0.13;
+  margin-left: 0;
+}
+
+/* Y and A leave a big gap between them, so tuck the A in. */
+.name-half + .name-half .letter:first-child {
+  margin-right: -0.07em;
+}
+
+.name-half + .name-half {
+  margin-top: 0.05em;
+}
+
+/* --t is one dial for both font axes.
+   0 = narrow and bold, 1 = as wide and heavy as the font goes.
+   js/main.js turns this dial for each letter. */
+.letter {
+  display: inline-block;
+  margin-right: -0.02em; /* tight spacing, like a printed poster */
+  font-variation-settings:
+    "wdth" calc(62 + 63 * var(--t)),
+    "wght" calc(800 + 100 * var(--t));
+}
+
+.name-intro {
+  max-width: 26rem;
+}
+
+/* From tablet up, the name sits on one line. */
+@media (min-width: 640px) {
+  .name {
+    display: flex;
+    font-size: clamp(12rem, 32.75cqi, 80rem);
+  }
+
+  /* Keeps the F and the Y from touching. */
+  .name-half:first-child .letter:last-child {
+    margin-right: 0;
+  }
+
+  .name-half,
+  .name-half + .name-half {
+    --t: 0.16;
+    margin-top: 0;
+  }
+
+  /* The sentence starts on column 7 of 12, under the second half of the name. */
+  .name-intro {
+    margin-left: calc(50% + var(--gap) / 2);
+  }
+}
+
+/* ---------- 7. Home: project posters ---------- */
+.home-poster {
+  display: grid;
+  gap: 2rem var(--gap);
+  padding: clamp(2rem, 4vw, 4rem) var(--edge);
+}
+
+.home-title .headline {
+  --fit: 28.8;
+}
+
+.home-text {
+  max-width: 24rem;
+}
+
+.home-text a {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding-block: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .home-poster {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  /* Both sit in the same grid cell, so the text fills the space beside "THIS". */
+  .home-title {
+    grid-area: 1 / 1 / 2 / 13;
+  }
+
+  .home-text {
+    grid-area: 1 / 8 / 2 / 13;
+    z-index: 1;
+    align-self: start;
+  }
+
+  .home-poster .shot {
+    grid-column: 4 / 13;
+  }
+}
+
+.now {
+  padding: clamp(5rem, 10vw, 9rem) var(--edge) 0;
+}
+
+.now h2 {
+  font-size: var(--small);
+  font-weight: 700;
+}
+
+.now .large {
+  max-width: 40rem;
+}
+
+/* ---------- 8. Portfolio ---------- */
+.word-work {
+  --fit: 41.7;
+  margin-left: -0.01em;
+}
+
+.work-poster {
+  margin-top: clamp(4rem, 8vw, 7rem);
+  padding-top: clamp(2rem, 5vw, 5rem);
+}
+
+.shot-crop {
+  position: relative;
+  margin-left: 25%; /* runs off the right edge of the poster */
+  aspect-ratio: 16 / 7;
+}
+
+.shot-crop img {
+  position: absolute;
+  top: -127%;
+  left: -40%;
+  width: 180%;
+}
+
+.work-title {
+  padding: 0;
+  margin: 0 var(--edge);
+  padding-block: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.work-title .headline {
+  --fit: 28.8;
+}
+
+.details {
+  display: grid;
+  gap: 2.5rem var(--gap);
+  padding: 2.5rem var(--edge) 0;
+}
+
+.details h3,
+.details dt,
+.about-text h2 {
+  font-size: var(--small);
+  font-weight: 700;
+}
+
+.details p,
+.details dd {
+  max-width: 36rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .work-title {
+    white-space: nowrap;
+  }
+
+  .work-title .headline {
+    --fit: 18.5;
+    display: inline-block;
+  }
+
+  /* A narrow word space, in proportion to the giant letters. */
+  .work-title .headline + .headline {
+    margin-left: 0.14em;
+  }
+
+  .details {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .details-main {
+    grid-column: 1 / 8;
+  }
+
+  .details-side {
+    grid-column: 9 / 13;
+  }
+}
+
+/* ---------- 9. About ---------- */
+.word-about {
+  --fit: 37.4;
+  color: var(--accent);
+}
+
+.about-body {
+  display: grid;
+  gap: 2.5rem var(--gap);
+  padding: clamp(2rem, 4vw, 4rem) var(--edge) 0;
+}
+
+/* One giant S, cropped by its box like a photo would be. */
+.about-letter {
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: var(--pink);
+  color: var(--ink);
+}
+
+.about-letter span {
+  position: absolute;
+  top: 50%;
+  left: 38%;
+  font-size: 230cqi;
+  font-variation-settings: "wdth" 80, "wght" 900;
+  line-height: 0.7;
+  transform: translate(-50%, -50%);
+}
+
+.about-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.about-text .large p + p {
+  margin-top: 1em;
+}
+
+.about-text h2 {
+  margin-top: 2.5rem;
+}
+
+@media (min-width: 640px) {
+  .about-body {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .about-letter,
+  .about-photo {
+    grid-column: 1 / 7;
+  }
+
+  .about-text {
+    grid-column: 7 / 13;
+  }
+}
+
+/* ---------- 10. Contact ---------- */
+.page-marigold {
+  background: var(--marigold);
+}
+
+.word-say {
+  --fit: 40;
+}
+
+.contact-body {
+  padding: clamp(2.5rem, 5vw, 5rem) var(--edge) 0;
+}
+
+.contact-email {
+  margin-bottom: 3rem;
+}
+
+.contact-email a {
+  display: inline-block;
+  font-size: clamp(1.25rem, 4vw, 3.5rem);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.contact-form {
+  max-width: 40rem;
+}
+
+.field {
+  margin-bottom: 1.5rem;
+}
+
+.field label {
+  display: block;
+  font-weight: 700;
+}
+
+.field input,
+.field textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.375rem;
+  padding: 0.75rem;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+/* A field with a problem gets a much thicker left edge as well as a message. */
+.field [aria-invalid="true"] {
+  border-left-width: 12px;
+}
+
+.error {
+  font-weight: 700;
+}
+
+button {
+  padding: 0.875rem 1.5rem;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 120ms, color 120ms;
+}
+
+button:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+button:disabled {
+  cursor: default;
+  text-decoration: line-through;
+}
+
+.form-status {
+  margin-top: 1rem;
+  font-weight: 700;
+}
+
+@media (min-width: 640px) {
+  .word-say {
+    --fit: 24.3;
+    display: inline-block;
+  }
+
+  .word-say + .word-say {
+    margin-left: 0.14em;
+  }
+
+  .contact-form {
+    max-width: none;
+    margin-left: calc(50% + var(--gap) / 2);
+  }
+}
+
+/* ---------- 11. Less movement ----------
+   For people who asked their device to reduce motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+
+  .shot:hover img {
+    transform: none;
+  }
+}
