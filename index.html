@@ -6,22 +6,16 @@
   <title>Sufyan, web developer</title>
   <meta name="description" content="Muhammad Sufyan is a web developer, still learning, who builds websites with HTML, CSS and JavaScript.">
   <link rel="icon" href="images/favicon.png" type="image/png">
-
-  <!-- Ask for the font early, because the giant headlines depend on it. -->
   <link rel="preload" href="fonts/Archivo-Variable.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="css/style.css">
-
-  <!-- "defer" makes the script wait until the HTML has been read. -->
   <script src="js/main.js" defer></script>
 </head>
 <body>
-  <!-- Keyboard users can jump past the menu with this link. -->
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
     <p class="site-id"><a href="index.html">Sufyan</a></p>
     <nav aria-label="Main">
-      <!-- aria-current tells screen readers, and our CSS, which page this is. -->
       <ul class="site-nav">
         <li><a href="index.html" aria-current="page">Home</a></li>
         <li><a href="portfolio.html">Portfolio</a></li>
@@ -32,22 +26,54 @@
   </header>
 
   <main id="main">
-    <section class="name-poster">
-      <p class="name-role">Web developer, still learning</p>
-
+    <!-- First screen: every letter of the name is its own poster. -->
+    <section class="wall">
       <h1 class="fit">
-        <!-- Screen readers get the whole word. The separate letters are only for the eye. -->
         <span class="visually-hidden">Sufyan</span>
-        <!-- Two halves: side by side on wide screens, stacked on phones. -->
-        <span class="name" aria-hidden="true"><span class="name-half"><span class="letter">S</span><span class="letter">U</span><span class="letter">F</span></span><span class="name-half"><span class="letter">Y</span><span class="letter">A</span><span class="letter">N</span></span></span>
+        <span class="name panels" data-flat aria-hidden="true"><span class="name-half"><span class="letter">S</span><span class="letter">U</span><span class="letter">F</span></span><span class="name-half"><span class="letter">Y</span><span class="letter">A</span><span class="letter">N</span></span></span>
       </h1>
-
-      <p class="name-intro">I build websites with HTML, CSS and JavaScript.</p>
+      <div class="wall-text">
+        <p>Web developer, still learning</p>
+        <p class="large">I build websites with HTML, CSS and JavaScript. Try all three below.</p>
+      </div>
     </section>
 
-    <!-- One poster per project. Copy this section for the next one
-         and give it another color: poster-marigold, poster-green or poster-pink. -->
-    <section class="poster poster-sky home-poster">
+    <!-- Three working posters, one for each language. -->
+    <section class="tools" aria-label="HTML, CSS and JavaScript, working">
+      <article class="tool" id="html-poster">
+        <h2 class="tool-title">HTML</h2>
+        <p>This poster can show you the code it is made of.</p>
+        <button type="button" id="show-code" aria-expanded="false" aria-controls="code" hidden>Show the code</button>
+        <pre id="code" tabindex="0" hidden></pre>
+      </article>
+
+      <article class="tool" id="css-poster">
+        <h2 class="tool-title" id="css-word">CSS</h2>
+        <div class="sliders" hidden>
+          <label for="width">Width</label>
+          <input id="width" type="range" min="62" max="125" value="100">
+          <label for="weight">Weight</label>
+          <input id="weight" type="range" min="100" max="900" value="800">
+        </div>
+        <p class="rule">font-variation-settings: "wdth" <output id="width-value">100</output>, "wght" <output id="weight-value">800</output>;</p>
+      </article>
+
+      <article class="tool tool-js">
+        <div class="js-text">
+          <h2 class="tool-title">Java&shy;Script</h2>
+          <p>Every press draws a new poster from flat shapes.</p>
+          <button type="button" id="new-poster" hidden>Make a poster</button>
+        </div>
+        <!-- js/main.js replaces these shapes. This drawing is what shows without JavaScript. -->
+        <svg id="drawing" viewBox="0 0 400 400" role="img" aria-label="A poster made of flat colored shapes">
+          <rect width="400" height="400" fill="#35332B"/>
+          <circle cx="200" cy="200" r="200" fill="#D9381E"/>
+          <rect y="200" width="200" height="200" fill="#EDEBE6"/>
+        </svg>
+      </article>
+    </section>
+
+    <section class="poster home-poster">
       <h2 class="fit home-title">
         <span class="headline">This</span>
         <span class="headline">website</span>
@@ -57,23 +83,19 @@
         <p><a href="portfolio.html#this-website">See how it works</a></p>
       </div>
       <a class="shot" href="portfolio.html#this-website">
-        <img src="images/this-website.webp" width="2160" height="1350" loading="lazy" alt="The first screen of this website: the name Sufyan in giant red-orange letters on light grey.">
+        <img src="images/this-website.webp" width="2160" height="1350" loading="lazy" alt="The first screen of this website: the name Sufyan in giant light letters on near-black, with one letter lit up in red-orange.">
       </a>
     </section>
 
-    <!-- TO DO: the "Now" section. Fill in both parts, then remove these comment marks.
+    <!-- Update this section, and its date, every month. -->
     <section class="now">
       <h2>Now</h2>
-      <p class="large">What I am learning this month.</p>
-      <p>Month and year</p>
+      <p class="large">This month I am learning more JavaScript.</p>
+      <p><time datetime="2026-12">December 2026</time></p>
     </section>
-    -->
   </main>
 
-  <!-- TO DO: when you have a public email, swap the big link for
-       <a class="footer-big" href="mailto:YOUR_EMAIL">YOUR_EMAIL</a>
-       and add a LinkedIn link beside the GitHub one. -->
-  <footer class="site-footer">
+  <footer class="site-footer big-footer">
     <p><a class="footer-big" href="contact.html">Say hello</a></p>
     <p><a href="https://github.com/muhammadsufyannn1">GitHub</a></p>
     <p>Muhammad Sufyan, 2026</p>
