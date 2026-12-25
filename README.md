@@ -8,7 +8,7 @@ Plain HTML, CSS and JavaScript. No install and no build step: open `index.html` 
 - `css/base.css`: colours, font, buttons and form fields, shared by every page
 - `css/style.css`: the portfolio layout
 - `js/main.js`: contact form, email, header and footer
-- `projects/`: budget tracker, contrast checker and focus timer, each with its own HTML, CSS and JavaScript
+- `projects/`: sample restaurant website, budget tracker, contrast checker and focus timer, each with its own HTML, CSS and JavaScript
 - `images/`: project screenshots
 - `fonts/`: the Archivo font and its licence
 

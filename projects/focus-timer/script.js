@@ -48,7 +48,15 @@ function changeMode(mode) {
   draw();
 }
 
+// The session count starts again at midnight.
+function startNewDay() {
+  if (state.day === today()) return;
+  state.day = today();
+  state.sessions = 0;
+}
+
 function finish() {
+  startNewDay(); // before counting, so a session that ends after midnight still counts
   if (state.mode === "focus") {
     state.sessions += 1;
     changeMode("break");
@@ -60,8 +68,7 @@ function finish() {
 }
 
 function draw() {
-  if (state.day !== today()) { state.day = today(); state.sessions = 0; }
-
+  startNewDay();
   const running = state.endsAt !== null;
   const seconds = Math.ceil(timeLeft() / 1000);
   const minutes = Math.floor(seconds / 60);
