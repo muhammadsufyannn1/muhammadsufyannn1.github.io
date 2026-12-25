@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Budget Tracker in PKR, Free and Private | Sufyan</title>
+  <meta name="description" content="A free budget tracker for income and expenses in PKR, USD, EUR or GBP. No sign-up, and your entries stay in your own browser.">
+  <link rel="canonical" href="https://muhammadsufyannn1.github.io/projects/budget-tracker/">
+  <meta name="author" content="Muhammad Sufyan">
+  <meta name="theme-color" content="#0E0B16">
+
+  <!-- The card shown when the link is shared on LinkedIn, WhatsApp, X and others -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Muhammad Sufyan">
+  <meta property="og:url" content="https://muhammadsufyannn1.github.io/projects/budget-tracker/">
+  <meta property="og:title" content="Budget Tracker in PKR, Free and Private | Sufyan">
+  <meta property="og:description" content="A free budget tracker for income and expenses in PKR, USD, EUR or GBP. No sign-up, and your entries stay in your own browser.">
+  <meta property="og:image" content="https://muhammadsufyannn1.github.io/images/share-budget-tracker.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Budget tracker showing money left, income, spending and a list of entries">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../images/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../images/icon-180.png">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="tool-bar"><a href="../../index.html#work">Back to portfolio</a></div>
+  <main class="budget">
+    <header class="top">
+      <h1 class="display">Budget tracker</h1>
+      <div class="field currency">
+        <label for="currency">Currency</label>
+        <select id="currency">
+          <option value="PKR">PKR, rupee</option>
+          <option value="USD">USD, US dollar</option>
+          <option value="EUR">EUR, euro</option>
+          <option value="GBP">GBP, pound</option>
+        </select>
+      </div>
+    </header>
+
+    <dl class="totals" aria-live="polite">
+      <div class="left"><dt>Left</dt><dd id="total-left"></dd></div>
+      <div><dt>Income</dt><dd id="total-income"></dd></div>
+      <div><dt>Spent</dt><dd id="total-expense"></dd></div>
+    </dl>
+
+    <div class="columns">
+      <form id="form" novalidate>
+        <h2>Add an entry</h2>
+        <fieldset>
+          <legend class="visually-hidden">Type</legend>
+          <label><input type="radio" name="type" value="expense" checked><span>Expense</span></label>
+          <label><input type="radio" name="type" value="income"><span>Income</span></label>
+        </fieldset>
+        <div class="field">
+          <label for="name">Name</label>
+          <input type="text" id="name" maxlength="60" autocomplete="off" aria-describedby="name-error">
+          <p class="error" id="name-error"></p>
+        </div>
+        <div class="field">
+          <label for="amount">Amount</label>
+          <input type="text" id="amount" inputmode="decimal" autocomplete="off" aria-describedby="amount-error">
+          <p class="error" id="amount-error"></p>
+        </div>
+        <div class="field">
+          <label for="category">Category</label>
+          <select id="category"></select>
+          <p class="error"></p>
+        </div>
+        <div class="field">
+          <label for="date">Date</label>
+          <input type="date" id="date" aria-describedby="date-error">
+          <p class="error" id="date-error"></p>
+        </div>
+        <button class="button" type="submit">Add entry</button>
+      </form>
+
+      <section aria-labelledby="entries-title">
+        <div class="list-head">
+          <h2 id="entries-title">Entries</h2>
+          <div class="filters">
+            <select id="filter-type" aria-label="Show type">
+              <option value="all">All types</option>
+              <option value="expense">Expenses</option>
+              <option value="income">Income</option>
+            </select>
+            <select id="filter-category" aria-label="Show category"></select>
+          </div>
+        </div>
+        <ul id="list"></ul>
+        <div id="empty" class="empty">
+          <p id="empty-text"></p>
+          <button class="button outline" id="sample" type="button">Add sample entries</button>
+        </div>
+        <p class="note">Saved only in this browser. Changing the currency changes the label, not the amounts.</p>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" hidden>
+    <span id="toast-text" role="status"></span>
+    <button class="button" id="undo" type="button">Undo</button>
+  </div>
+  <script src="script.js" defer></script>
+</body>
+</html>

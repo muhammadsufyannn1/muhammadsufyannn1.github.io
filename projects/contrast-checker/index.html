@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Colour Contrast Checker for WCAG AA and AAA | Sufyan</title>
+  <meta name="description" content="Check the contrast between a text colour and a background. See the exact ratio, a live preview and the WCAG AA and AAA results.">
+  <link rel="canonical" href="https://muhammadsufyannn1.github.io/projects/contrast-checker/">
+  <meta name="author" content="Muhammad Sufyan">
+  <meta name="theme-color" content="#0E0B16">
+
+  <!-- The card shown when the link is shared on LinkedIn, WhatsApp, X and others -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Muhammad Sufyan">
+  <meta property="og:url" content="https://muhammadsufyannn1.github.io/projects/contrast-checker/">
+  <meta property="og:title" content="Colour Contrast Checker for WCAG AA and AAA | Sufyan">
+  <meta property="og:description" content="Check the contrast between a text colour and a background. See the exact ratio, a live preview and the WCAG AA and AAA results.">
+  <meta property="og:image" content="https://muhammadsufyannn1.github.io/images/share-contrast-checker.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Contrast checker showing a ratio of 8.28 to 1 and passing results">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../images/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../images/icon-180.png">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="checker">
+    <div class="controls">
+      <div class="tool-bar"><a href="../../index.html#work">Back to portfolio</a></div>
+      <h1 class="display">Contrast checker</h1>
+
+      <form id="form" novalidate>
+        <div class="field">
+          <label for="text-hex">Text colour</label>
+          <div class="pair">
+            <input type="color" id="text-picker" aria-label="Pick the text colour">
+            <input type="text" id="text-hex" maxlength="7" spellcheck="false" autocomplete="off" aria-describedby="text-error">
+          </div>
+          <p class="error" id="text-error" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="back-hex">Background colour</label>
+          <div class="pair">
+            <input type="color" id="back-picker" aria-label="Pick the background colour">
+            <input type="text" id="back-hex" maxlength="7" spellcheck="false" autocomplete="off" aria-describedby="back-error">
+          </div>
+          <p class="error" id="back-error" role="alert"></p>
+        </div>
+        <button class="button outline" id="swap" type="button">Swap colours</button>
+      </form>
+
+      <table>
+        <caption class="visually-hidden">WCAG results</caption>
+        <thead><tr><th scope="col">Text size</th><th scope="col">AA</th><th scope="col">AAA</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Normal text</th><td data-min="4.5"></td><td data-min="7"></td></tr>
+          <tr><th scope="row">Large text</th><td data-min="3"></td><td data-min="4.5"></td></tr>
+        </tbody>
+      </table>
+      <p class="note">Large text is 24px and up, or bold from 18.66px. AA is the level most websites aim for.</p>
+    </div>
+
+    <section class="preview" id="preview" aria-label="Preview">
+      <p class="ratio"><output id="ratio" for="text-hex back-hex">1.00</output><span>to 1</span></p>
+      <div>
+        <p class="large">Can you read this easily?</p>
+        <p>This is normal body text at 17 pixels. If you have to lean in or squint, some of your visitors will give up before the end of the sentence.</p>
+      </div>
+    </section>
+  </main>
+  <script src="script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Focus Timer with Breaks, Free Online | Sufyan</title>
+  <meta name="description" content="A simple online focus timer for work sessions and breaks. Set your own lengths, and it stays accurate in a background tab.">
+  <link rel="canonical" href="https://muhammadsufyannn1.github.io/projects/focus-timer/">
+  <meta name="author" content="Muhammad Sufyan">
+  <meta name="theme-color" content="#0E0B16">
+
+  <!-- The card shown when the link is shared on LinkedIn, WhatsApp, X and others -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Muhammad Sufyan">
+  <meta property="og:url" content="https://muhammadsufyannn1.github.io/projects/focus-timer/">
+  <meta property="og:title" content="Focus Timer with Breaks, Free Online | Sufyan">
+  <meta property="og:description" content="A simple online focus timer for work sessions and breaks. Set your own lengths, and it stays accurate in a background tab.">
+  <meta property="og:image" content="https://muhammadsufyannn1.github.io/images/share-focus-timer.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Focus timer showing 17:42 left in a session">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../images/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../images/icon-180.png">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="timer" id="timer" data-mode="focus">
+    <div class="tool-bar">
+      <a href="../../index.html#work">Back to portfolio</a>
+      <span id="sessions"></span>
+    </div>
+
+    <div class="clock">
+      <h1 id="mode-title">Focus</h1>
+      <p class="time" id="time" role="timer" aria-live="off">25:00</p>
+      <div class="track" aria-hidden="true"><div id="bar"></div></div>
+      <div class="buttons">
+        <button class="button" id="toggle" type="button">Start</button>
+        <button class="button outline" id="reset" type="button">Reset</button>
+        <button class="button outline" id="skip" type="button">Skip to break</button>
+      </div>
+      <p class="message" id="message" role="status"></p>
+    </div>
+
+    <form class="settings" id="settings" novalidate>
+      <div class="field">
+        <label for="focus-minutes">Focus minutes</label>
+        <input type="number" id="focus-minutes" min="1" max="180" step="1" inputmode="numeric" aria-describedby="settings-error">
+      </div>
+      <div class="field">
+        <label for="break-minutes">Break minutes</label>
+        <input type="number" id="break-minutes" min="1" max="60" step="1" inputmode="numeric" aria-describedby="settings-error">
+      </div>
+      <p class="error" id="settings-error" role="alert"></p>
+    </form>
+  </main>
+  <script src="script.js" defer></script>
+</body>
+</html>

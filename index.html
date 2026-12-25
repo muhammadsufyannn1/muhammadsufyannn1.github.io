@@ -3,102 +3,240 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sufyan, web developer</title>
-  <meta name="description" content="Muhammad Sufyan is a web developer, still learning, who builds websites with HTML, CSS and JavaScript.">
-  <link rel="icon" href="images/favicon.png" type="image/png">
-  <link rel="preload" href="fonts/Archivo-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <title>Muhammad Sufyan | Freelance Web Developer</title>
+  <meta name="description" content="Muhammad Sufyan is a freelance web developer who builds fast, responsive websites with plain HTML, CSS and JavaScript. See his projects and get in touch.">
+  <link rel="canonical" href="https://muhammadsufyannn1.github.io/">
+  <meta name="author" content="Muhammad Sufyan">
+  <meta name="theme-color" content="#0E0B16">
+
+  <!-- The card shown when the link is shared on LinkedIn, WhatsApp, X and others -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Muhammad Sufyan">
+  <meta property="og:url" content="https://muhammadsufyannn1.github.io/">
+  <meta property="og:title" content="Muhammad Sufyan | Freelance Web Developer">
+  <meta property="og:description" content="Muhammad Sufyan is a freelance web developer who builds fast, responsive websites with plain HTML, CSS and JavaScript. See his projects and get in touch.">
+  <meta property="og:image" content="https://muhammadsufyannn1.github.io/images/share-home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The name SUFYAN in huge letters crossing from a dark page onto a violet block">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="images/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="images/icon-180.png">
+  <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/main.js" defer></script>
+
+  <!-- Tells search engines who this site is about, and which profiles are the same person -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://muhammadsufyannn1.github.io/#website",
+      "url": "https://muhammadsufyannn1.github.io/",
+      "name": "Muhammad Sufyan",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://muhammadsufyannn1.github.io/#person"
+      }
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://muhammadsufyannn1.github.io/#page",
+      "url": "https://muhammadsufyannn1.github.io/",
+      "name": "Muhammad Sufyan | Freelance Web Developer",
+      "isPartOf": {
+        "@id": "https://muhammadsufyannn1.github.io/#website"
+      },
+      "dateCreated": "2026-12-25T00:00:00+05:00",
+      "dateModified": "2026-12-25T00:00:00+05:00",
+      "mainEntity": {
+        "@type": "Person",
+        "@id": "https://muhammadsufyannn1.github.io/#person",
+        "name": "Muhammad Sufyan",
+        "alternateName": "Sufyan",
+        "url": "https://muhammadsufyannn1.github.io/",
+        "jobTitle": "Web Developer",
+        "description": "Freelance web developer who builds fast, responsive websites with HTML, CSS and JavaScript.",
+        "email": "mailto:msufyannn1@gmail.com",
+        "knowsAbout": [
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "Responsive web design",
+          "Git"
+        ],
+        "hasCredential": {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Introduction to Front-End Development",
+          "credentialCategory": "certificate",
+          "url": "https://coursera.org/share/77ec33a2cd7e29202122936e5b268e79",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "Meta"
+          }
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/muhammad-sufyan-248550450/",
+          "https://github.com/muhammadsufyannn1"
+        ]
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <p class="site-id"><a href="index.html">Sufyan</a></p>
+  <header class="site-header" id="header">
     <nav aria-label="Main">
-      <ul class="site-nav">
-        <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="portfolio.html">Portfolio</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
+      <a class="home" href="#top">Sufyan</a>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
     </nav>
   </header>
 
-  <main id="main">
-    <!-- First screen: every letter of the name is its own poster. -->
-    <section class="wall">
-      <h1 class="fit">
-        <span class="visually-hidden">Sufyan</span>
-        <span class="name panels" data-flat aria-hidden="true"><span class="name-half"><span class="letter">S</span><span class="letter">U</span><span class="letter">F</span></span><span class="name-half"><span class="letter">Y</span><span class="letter">A</span><span class="letter">N</span></span></span>
-      </h1>
-      <div class="wall-text">
-        <p>Web developer, still learning</p>
-        <p class="large">I build websites with HTML, CSS and JavaScript. Try all three below.</p>
+  <main id="main" tabindex="-1">
+    <section class="hero" id="top" aria-labelledby="intro">
+      <div class="panel"></div>
+      <div class="name" aria-hidden="true">SUFYAN<span>SUFYAN</span></div>
+      <div class="hero-row">
+        <div>
+          <h1 id="intro">Muhammad Sufyan, web developer</h1>
+          <p>Freelance web developer building fast, responsive websites with HTML, CSS and JavaScript.</p>
+          <div class="actions">
+            <a class="button" href="#work">See my work</a>
+            <a class="button outline" href="#contact">Contact me</a>
+          </div>
+        </div>
+        <pre class="code-card"><code>const <b>sufyan</b> = {
+  role: "Web developer",
+  writes: ["HTML", "CSS",
+           "JavaScript"],
+  uses: ["Git"]
+};</code></pre>
       </div>
     </section>
 
-    <!-- Three working posters, one for each language. -->
-    <section class="tools" aria-label="HTML, CSS and JavaScript, working">
-      <article class="tool" id="html-poster">
-        <h2 class="tool-title">HTML</h2>
-        <p>This poster can show you the code it is made of.</p>
-        <button type="button" id="show-code" aria-expanded="false" aria-controls="code" hidden>Show the code</button>
-        <pre id="code" tabindex="0" hidden></pre>
-      </article>
+    <section class="band" id="work" aria-labelledby="work-title">
+      <h2 class="display" id="work-title">Work</h2>
 
-      <article class="tool" id="css-poster">
-        <h2 class="tool-title" id="css-word">CSS</h2>
-        <div class="sliders" hidden>
-          <label for="width">Width</label>
-          <input id="width" type="range" min="62" max="125" value="100">
-          <label for="weight">Weight</label>
-          <input id="weight" type="range" min="100" max="900" value="800">
-        </div>
-        <p class="rule">font-variation-settings: "wdth" <output id="width-value">100</output>, "wght" <output id="weight-value">800</output>;</p>
-      </article>
+      <!-- TO ADD A PROJECT: copy one <article>, paste it where you want it in the list,
+           then change the image, name, text and links. The first one is shown largest. -->
+      <div class="projects">
+        <article class="project">
+          <a class="shot" href="projects/budget-tracker/index.html" tabindex="-1">
+            <img src="images/budget-tracker.webp" width="1280" height="800" alt="Budget tracker showing PKR 19,329.50 left, with income, spending and a list of entries">
+          </a>
+          <div>
+            <h3>Budget tracker</h3>
+            <p>Add what you earn and spend, filter it, and see what is left.</p>
+            <p>Amounts are stored as whole paisa, so totals never pick up rounding errors.</p>
+            <div class="links"><a href="projects/budget-tracker/index.html">Open budget tracker</a></div>
+          </div>
+        </article>
 
-      <article class="tool tool-js">
-        <div class="js-text">
-          <h2 class="tool-title">Java&shy;Script</h2>
-          <p>Every press draws a new poster from flat shapes.</p>
-          <button type="button" id="new-poster" hidden>Make a poster</button>
-        </div>
-        <!-- js/main.js replaces these shapes. This drawing is what shows without JavaScript. -->
-        <svg id="drawing" viewBox="0 0 400 400" role="img" aria-label="A poster made of flat colored shapes">
-          <rect width="400" height="400" fill="#35332B"/>
-          <circle cx="200" cy="200" r="200" fill="#D9381E"/>
-          <rect y="200" width="200" height="200" fill="#EDEBE6"/>
-        </svg>
-      </article>
-    </section>
+        <article class="project">
+          <a class="shot" href="projects/contrast-checker/index.html" tabindex="-1">
+            <img src="images/contrast-checker.webp" width="1280" height="680" alt="Contrast checker with two colours, a ratio of 8.28 to 1 and passing WCAG results" loading="lazy">
+          </a>
+          <div>
+            <h3>Contrast checker</h3>
+            <p>Pick two colours and find out if people can read them together.</p>
+            <p>It uses the same WCAG formula that accessibility audits use.</p>
+            <div class="links"><a href="projects/contrast-checker/index.html">Open contrast checker</a></div>
+          </div>
+        </article>
 
-    <section class="poster home-poster">
-      <h2 class="fit home-title">
-        <span class="headline">This</span>
-        <span class="headline">website</span>
-      </h2>
-      <div class="home-text">
-        <p>Four pages, one typeface, and a name that moves when you point at it.</p>
-        <p><a href="portfolio.html#this-website">See how it works</a></p>
+        <article class="project">
+          <a class="shot" href="projects/focus-timer/index.html" tabindex="-1">
+            <img src="images/focus-timer.webp" width="1000" height="746" alt="Focus timer with 17:42 left in the session" loading="lazy">
+          </a>
+          <div>
+            <h3>Focus timer</h3>
+            <p>Work in short sessions with breaks in between.</p>
+            <p>It reads the real clock, so it stays right in a background tab.</p>
+            <div class="links"><a href="projects/focus-timer/index.html">Open focus timer</a></div>
+          </div>
+        </article>
       </div>
-      <a class="shot" href="portfolio.html#this-website">
-        <img src="images/this-website.webp" width="2160" height="1350" loading="lazy" alt="The first screen of this website: the name Sufyan in giant light letters on near-black, with one letter lit up in red-orange.">
-      </a>
     </section>
 
-    <!-- Update this section, and its date, every month. -->
-    <section class="now">
-      <h2>Now</h2>
-      <p class="large">This month I am learning more JavaScript.</p>
-      <p><time datetime="2026-12">December 2026</time></p>
+    <section class="band skills-band" aria-labelledby="skills-title">
+      <h2 class="display" id="skills-title">What I work with</h2>
+      <dl class="skills">
+        <div><dt>HTML</dt><dd>Clear page structure that browsers, search engines and screen readers understand.</dd></div>
+        <div><dt>CSS</dt><dd>Layouts with Grid and Flexbox that fit phones, tablets and desktops.</dd></div>
+        <div><dt>JavaScript</dt><dd>Interactive features without a heavy framework.</dd></div>
+        <div><dt>Git</dt><dd>Every change saved and tracked, with the code on GitHub.</dd></div>
+      </dl>
+    </section>
+
+    <section class="band about" id="about" aria-labelledby="about-title">
+      <div class="about-text">
+        <h2 class="display" id="about-title">About</h2>
+        <p>I like solving problems. Building a website is a long line of small ones: what a visitor needs first, why a layout breaks on one phone, how to make a slow page load quickly.</p>
+        <p>I work through them one at a time, and I keep the code simple enough to change later.</p>
+        <p>I am early in my career and available for freelance work. If you need a website, I would like to hear about it.</p>
+      </div>
+      <div class="certificate">
+        <h3>Introduction to Front-End Development</h3>
+        <p>Certificate from Meta on Coursera, completed on 17 November 2026.</p>
+        <a href="https://coursera.org/share/77ec33a2cd7e29202122936e5b268e79" target="_blank" rel="noopener">See the certificate<span class="visually-hidden"> (opens in a new tab)</span></a>
+      </div>
+    </section>
+
+    <section class="band contact" id="contact" aria-labelledby="contact-title">
+      <h2 class="display" id="contact-title">Let’s build something</h2>
+
+      <div class="contact-text">
+        <p>Need a website, or want to improve one? Send me a message and tell me what you have in mind.</p>
+
+        <div class="email-row">
+          <a id="email-link" href="mailto:msufyannn1@gmail.com">msufyannn1@gmail.com</a>
+          <button class="button outline" id="copy-email" type="button">Copy email</button>
+          <span class="visually-hidden" id="copy-status" role="status"></span>
+        </div>
+
+        <div class="actions">
+          <a class="button outline" href="https://www.linkedin.com/in/muhammad-sufyan-248550450/" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
+          <a class="button outline" href="https://github.com/muhammadsufyannn1" target="_blank" rel="noopener">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
+        </div>
+      </div>
+
+      <!-- Messages go to Formspree, which emails them to me.
+           The code after /f/ is the form's public ID, not a password. -->
+      <form class="contact-form" id="contact-form" action="https://formspree.io/f/mvkrvwed" method="post">
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="name-error">
+          <p class="error" id="name-error"></p>
+        </div>
+        <div class="field">
+          <label for="email">Your email</label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="200" required aria-describedby="email-error">
+          <p class="error" id="email-error"></p>
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" maxlength="4000" required aria-describedby="message-error"></textarea>
+          <p class="error" id="message-error"></p>
+        </div>
+        <button class="button" type="submit">Send message</button>
+        <p class="form-status" id="form-status" role="status"></p>
+      </form>
     </section>
   </main>
 
-  <footer class="site-footer big-footer">
-    <p><a class="footer-big" href="contact.html">Say hello</a></p>
-    <p><a href="https://github.com/muhammadsufyannn1">GitHub</a></p>
-    <p>Muhammad Sufyan, 2026</p>
+  <footer class="site-footer">
+    <span>Muhammad Sufyan, <span id="year">2026</span></span>
+    <a href="#top">Back to top</a>
   </footer>
+
+  <script src="js/main.js" defer></script>
 </body>
 </html>

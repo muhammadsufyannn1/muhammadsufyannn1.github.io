@@ -1,845 +1,293 @@
-/* ---------- 1. Font ----------
-   One variable font file holds every weight (100 to 900)
-   and every width (62% to 125%). */
-@font-face {
-  font-family: "Archivo";
-  src: url("../fonts/Archivo-Variable.ttf") format("truetype");
-  font-weight: 100 900;
-  font-stretch: 62% 125%;
-  font-display: swap;
-}
+/* The portfolio page. Colours, font and buttons live in base.css. */
 
-/* ---------- 2. Variables ----------
-   Change a value here and it changes everywhere. */
-:root {
-  color-scheme: dark; /* dark scroll bars and form controls too */
+section[id], main[id] { scroll-margin-top: 64px; }
 
-  --paper: #16150F; /* the page */
-  --ink: #EDEBE6;   /* the text */
-  --line: #35332B;  /* thin lines between posters */
-  --accent: #D9381E; /* very large type and shapes only */
+/* ---------- Header ---------- */
 
-  --font: "Archivo", "Arial Narrow", Arial, sans-serif;
-  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
-
-  --text: 1.125rem;  /* 18px */
-  --small: 1rem;     /* 16px */
-
-  --edge: clamp(1rem, 2.2vw, 2.5rem); /* space at the sides of the page */
-  --gap: clamp(1rem, 1.7vw, 1.5rem);  /* space between grid columns */
-  --header: 4.25rem; /* height of the header */
-}
-
-/* ---------- 3. Basics ---------- */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html,
-body {
-  overflow-x: clip;
-}
-
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font);
-  font-size: var(--text);
-  line-height: 1.5;
-}
-
-h1,
-h2,
-h3,
-p,
-ul,
-dl,
-dd {
-  margin: 0;
-  padding: 0;
-}
-
-ul {
-  list-style: none;
-}
-
-/* Links swap to a solid block on hover: quick, flat, easy to see. */
-a {
-  color: inherit;
-  text-underline-offset: 0.3em;
-  text-decoration-thickness: 2px;
-  transition: background-color 120ms, color 120ms;
-}
-
-a:hover {
-  background: var(--ink);
-  color: var(--paper);
-}
-
-/* A clear outline for people who move around with the keyboard. */
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 3px;
-}
-
-/* Hidden from the eye, still read aloud by screen readers. */
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-/* Sits above the page until the Tab key brings it in. */
-.skip-link {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 1;
-  padding: 0.75rem var(--edge);
-  background: var(--ink);
-  color: var(--paper);
-  transform: translateY(-110%);
-}
-
-.skip-link:focus {
-  transform: none;
-}
-
-/* ---------- 4. Header ---------- */
 .site-header {
-  display: flex;
-  flex-wrap: wrap; /* on phones the links drop to a second row */
-  justify-content: space-between;
-  gap: 0 2rem;
-  padding: 0.75rem var(--edge);
-  font-size: var(--small);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: 72px;
+  margin-bottom: -72px;
+  padding-inline: var(--m);
+  transition: background-color 200ms;
 }
-
-.site-id {
+.site-header nav {
   display: flex;
-  gap: 1.25rem;
   align-items: center;
+  gap: clamp(16px, 2.4vw, 32px);
+  height: 100%;
 }
-
-.site-id a {
-  font-weight: 700;
-}
-
-.site-nav {
-  display: flex;
-  gap: 1.5rem;
-}
-
 .site-header a {
-  display: inline-block;
-  padding-block: 0.625rem; /* makes a taller target for thumbs */
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 500;
   text-decoration: none;
-}
-
-.site-header a[aria-current="page"] {
-  text-decoration: underline;
+  text-underline-offset: 7px;
   text-decoration-thickness: 2px;
 }
+.site-header a:hover,
+.site-header a[aria-current] { text-decoration-line: underline; }
+.site-header .home { margin-right: auto; font-weight: 700; }
 
-@media (max-width: 639px) {
-  :root {
-    --header: 7rem;
-  }
+.site-header.solid { background: var(--bg); }
 
-  .site-header nav {
-    flex-basis: 100%; /* the four links always get their own row */
-  }
-}
+/* ---------- Hero ----------
+   The name is written twice. The second copy is dark and is clipped at exactly
+   the place where the violet block starts (1.955em from the left, inside the A). */
 
-/* ---------- 5. Shared pieces ---------- */
-
-/* Lets big words be sized from this box: 1cqi = 1% of its width. */
-.fit {
-  container-type: inline-size;
-}
-
-.headline {
-  display: block;
-  font-size: clamp(3rem, calc(var(--fit) * 1cqi), 80rem);
-  font-variation-settings: "wdth" 70, "wght" 820;
-  line-height: 0.78;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.large {
-  font-size: clamp(1.375rem, 2.1vw, 1.875rem);
-  line-height: 1.35;
-}
-
-/* Project posters: dark, with a thin line above and below. */
-.poster {
-  border-block: 1px solid var(--line);
-}
-
-/* Screenshots grow slightly on hover. The box hides what spills over. */
-.shot {
-  display: block;
-  border: 1px solid var(--line);
-  overflow: hidden;
-}
-
-.shot img {
-  display: block;
-  width: 100%;
-  height: auto;
-  transition: transform 300ms ease-out;
-}
-
-.shot:hover img {
-  transform: scale(1.03);
-}
-
-.page-head {
-  padding: clamp(1.5rem, 3vw, 2.5rem) var(--edge) 0;
-}
-
-.page-intro {
-  margin-top: 1.75rem;
-}
-
-.site-footer {
-  container-type: inline-size;
-  padding: clamp(6rem, 14vw, 12rem) var(--edge) 1.5rem;
-  font-size: var(--small);
-}
-
-.footer-big {
-  display: inline-block;
-  margin-bottom: 1.5rem;
-  font-size: clamp(4rem, 17cqi, 18rem);
-  font-variation-settings: "wdth" 70, "wght" 820;
-  line-height: 0.9;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-  text-decoration: none;
-}
-
-/* ---------- 6. Home: the name poster ---------- */
-.name-poster {
-  /* One full screen, minus the header. svh ignores the moving address bar on phones. */
-  min-height: calc(100vh - var(--header));
-  min-height: calc(100svh - var(--header));
+.hero {
+  --split: 1.955;
+  --fs: min(30vw, 46svh, 490px);
+  position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end; /* the empty space goes above the name */
-  padding: 3rem var(--edge) clamp(1.5rem, 3vw, 2.5rem);
+  min-height: 100svh;
+  padding: 80px var(--m) 0;
+  overflow: clip;
 }
 
-.name-poster h1 {
-  margin-block: 1.25rem 1.75rem;
+.panel {
+  position: absolute;
+  inset: 0 0 0 calc(var(--m) + var(--split) * var(--fs));
+  background: var(--accent);
 }
 
 .name {
-  display: block;
-  color: var(--accent);
-  font-size: clamp(8rem, 65.7cqi, 40rem);
-  line-height: 0.7; /* about the height of a capital, so no spare space */
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.name-half {
-  --t: 0.2;
-  display: block;
-  margin-left: -0.03em; /* pulls the S flush with the text above it */
-}
-
-/* Y, A and N are naturally wider, so on phones they start narrower. */
-.name-half + .name-half {
-  --t: 0.13;
-  margin-left: 0;
-}
-
-/* Y and A leave a big gap between them, so tuck the A in. */
-.name-half + .name-half .letter:first-child {
-  margin-right: -0.07em;
-}
-
-.name-half + .name-half {
-  margin-top: 0.05em;
-}
-
-/* --t is one dial for both font axes.
-   0 = narrow and bold, 1 = as wide and heavy as the font goes.
-   js/main.js turns this dial for each letter. */
-.letter {
-  display: inline-block;
-  margin-right: -0.02em; /* tight spacing, like a printed poster */
-  font-variation-settings:
-    "wdth" calc(62 + 63 * var(--t)),
-    "wght" calc(800 + 100 * var(--t));
-}
-
-.name-intro {
-  max-width: 26rem;
-}
-
-/* From tablet up, the name sits on one line. */
-@media (min-width: 640px) {
-  .name {
-    display: flex;
-    font-size: clamp(12rem, 32.75cqi, 80rem);
-  }
-
-  /* Keeps the F and the Y from touching. */
-  .name-half:first-child .letter:last-child {
-    margin-right: 0;
-  }
-
-  .name-half,
-  .name-half + .name-half {
-    --t: 0.16;
-    margin-top: 0;
-  }
-
-  /* The sentence starts on column 7 of 12, under the second half of the name. */
-  .name-intro {
-    margin-left: calc(50% + var(--gap) / 2);
-  }
-}
-
-/* ---------- 7. Home: project posters ---------- */
-.home-poster {
-  display: grid;
-  gap: 2rem var(--gap);
-  padding: clamp(2rem, 4vw, 4rem) var(--edge);
-}
-
-.home-title .headline {
-  --fit: 28.8;
-}
-
-.home-text {
-  max-width: 24rem;
-}
-
-.home-text a {
-  display: inline-block;
-  margin-top: 0.5rem;
-  padding-block: 0.5rem;
-}
-
-@media (min-width: 768px) {
-  .home-poster {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-  }
-
-  /* Both sit in the same grid cell, so the text fills the space beside "THIS". */
-  .home-title {
-    grid-area: 1 / 1 / 2 / 13;
-  }
-
-  .home-text {
-    grid-area: 1 / 8 / 2 / 13;
-    z-index: 1;
-    align-self: start;
-  }
-
-  .home-poster .shot {
-    grid-column: 4 / 13;
-  }
-}
-
-.now {
-  padding: clamp(5rem, 10vw, 9rem) var(--edge) 0;
-}
-
-.now h2 {
-  font-size: var(--small);
-  font-weight: 700;
-}
-
-.now .large {
-  max-width: 40rem;
-}
-
-/* ---------- 8. Portfolio ---------- */
-.word-work {
-  --fit: 41.7;
-  margin-left: -0.01em;
-}
-
-.work-poster {
-  margin-top: clamp(4rem, 8vw, 7rem);
-  padding-top: clamp(2rem, 5vw, 5rem);
-}
-
-.shot-crop {
   position: relative;
-  margin-left: 25%; /* runs off the right edge of the poster */
-  aspect-ratio: 16 / 7;
-}
-
-.shot-crop img {
-  position: absolute;
-  top: -116%;
-  left: -40%;
-  width: 180%;
-}
-
-.work-title {
-  padding: 0;
-  margin: 0 var(--edge);
-  padding-block: clamp(1.5rem, 3vw, 2.5rem);
-}
-
-.work-title .headline {
-  --fit: 28.8;
-}
-
-.details {
-  display: grid;
-  gap: 2.5rem var(--gap);
-  padding: 2.5rem var(--edge) 0;
-}
-
-.details h3,
-.details dt,
-.about-text h2 {
-  font-size: var(--small);
-  font-weight: 700;
-}
-
-.details p,
-.details dd {
-  max-width: 36rem;
-  margin-bottom: 1.5rem;
-}
-
-@media (min-width: 640px) {
-  .work-title {
-    white-space: nowrap;
-  }
-
-  .work-title .headline {
-    --fit: 18.5;
-    display: inline-block;
-  }
-
-  /* A narrow word space, in proportion to the giant letters. */
-  .work-title .headline + .headline {
-    margin-left: 0.14em;
-  }
-
-  .details {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-  }
-
-  .details-main {
-    grid-column: 1 / 8;
-  }
-
-  .details-side {
-    grid-column: 9 / 13;
-  }
-}
-
-/* ---------- 9. About ---------- */
-.word-about {
-  --fit: 37.4;
-  color: var(--accent);
-}
-
-.about-body {
-  display: grid;
-  gap: 2.5rem var(--gap);
-  padding: clamp(2rem, 4vw, 4rem) var(--edge) 0;
-}
-
-/* One giant S, cropped by its box like a photo would be. */
-.about-letter {
-  container-type: inline-size;
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 4 / 5;
-  background: var(--accent);
-  color: var(--paper);
-}
-
-.about-letter span {
-  position: absolute;
-  top: 50%;
-  left: 38%;
-  font-size: 230cqi;
-  font-variation-settings: "wdth" 80, "wght" 900;
-  line-height: 0.7;
-  transform: translate(-50%, -50%);
-}
-
-.about-photo {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-}
-
-.about-text .large p + p {
-  margin-top: 1em;
-}
-
-.about-text h2 {
-  margin-top: 2.5rem;
-}
-
-@media (min-width: 640px) {
-  .about-body {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-  }
-
-  .about-letter,
-  .about-photo {
-    grid-column: 1 / 7;
-  }
-
-  .about-text {
-    grid-column: 7 / 13;
-  }
-}
-
-/* ---------- 10. Contact ---------- */
-.word-say {
-  --fit: 40;
-}
-
-.contact-body {
-  padding: clamp(2.5rem, 5vw, 5rem) var(--edge) 0;
-}
-
-.contact-email {
-  margin-bottom: 3rem;
-}
-
-.contact-email a {
-  display: inline-block;
-  font-size: clamp(1.25rem, 4vw, 3.5rem);
-  font-weight: 700;
-  overflow-wrap: anywhere;
-}
-
-.contact-form {
-  max-width: 40rem;
-}
-
-.field {
-  margin-bottom: 1.5rem;
-}
-
-.field label {
-  display: block;
-  font-weight: 700;
-}
-
-.field input,
-.field textarea {
-  display: block;
-  width: 100%;
-  margin-top: 0.375rem;
-  padding: 0.75rem;
-  border: 2px solid var(--ink);
-  border-radius: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font: inherit;
-}
-
-.field textarea {
-  resize: vertical;
-}
-
-/* A field with a problem gets a much thicker left edge as well as a message. */
-.field [aria-invalid="true"] {
-  border-left-width: 12px;
-}
-
-.error {
-  font-weight: 700;
-}
-
-button {
-  padding: 0.875rem 1.5rem;
-  border: 2px solid var(--ink);
-  border-radius: 0;
-  background: var(--ink);
-  color: var(--paper);
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background-color 120ms, color 120ms;
-}
-
-button:hover {
-  background: var(--paper);
-  color: var(--ink);
-}
-
-button:disabled {
-  cursor: default;
-  text-decoration: line-through;
-}
-
-.form-status {
-  margin-top: 1rem;
-  font-weight: 700;
-}
-
-@media (min-width: 640px) {
-  .word-say {
-    --fit: 24.3;
-    display: inline-block;
-  }
-
-  .word-say + .word-say {
-    margin-left: 0.14em;
-  }
-
-  .contact-form {
-    max-width: none;
-    margin-left: calc(50% + var(--gap) / 2);
-  }
-}
-
-/* ---------- 11. Home: the wall: one panel per letter ---------- */
-.wall {
-  display: flex;
-  flex-direction: column;
-  min-height: calc(100vh - var(--header));
-  min-height: calc(100svh - var(--header));
-}
-
-.wall h1 {
-  border-block: 1px solid var(--line);
-  flex: 1;
-  display: flex;
-  min-height: 26rem;
-}
-
-.panels {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  min-height: 100cqi; /* always tall enough for two rows of letters */
-  overflow: hidden;
-  font-size: 61.8cqi;
-}
-
-.panels .name-half,
-.panels .name-half + .name-half {
-  flex: 1;
-  display: flex;
-  margin: 0;
-}
-
-/* On phones Y, A and N start narrower, so both rows are equally wide. */
-@media (max-width: 639px) {
-  .panels .name-half + .name-half { --t: 0.092; }
-}
-
-.panels .letter,
-.panels .name-half + .name-half .letter:first-child,
-.panels .name-half:first-child .letter:last-child {
-  flex: none;
-  display: flex;
-  align-items: flex-end;
-  margin: 0;
-  padding-bottom: 0.06em;
-  color: color-mix(in srgb, var(--accent) clamp(0%, calc((var(--t) - 0.22) * 260%), 100%), var(--ink));
-}
-
-/* The wider a letter gets, the more it turns red-orange.
-   --t is the same dial that main.js moves. */
-.panels .letter + .letter,
-.panels .name-half + .name-half .letter {
-  box-shadow: inset 1px 0 var(--line);
-}
-
-.wall-text {
-  display: grid;
-  gap: 0.5rem var(--gap);
-  padding: 1.5rem var(--edge) 2rem;
-}
-
-@media (min-width: 640px) {
-  .panels {
-    flex-direction: row;
-    min-height: 26cqi; /* one row of letters */
-    font-size: 30.6cqi;
-  }
-
-  .panels .name-half,
-  .panels .name-half + .name-half {
-    flex: none;
-  }
-
-  .wall-text {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* ---------- 12. Home: three working posters ---------- */
-.tools {
-  display: grid;
-}
-
-.tool {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1.25rem;
-  min-width: 0;
-  padding: clamp(1.5rem, 3vw, 2.5rem) var(--edge);
-  border-bottom: 1px solid var(--line);
-}
-
-
-.tool-title {
-  font-size: clamp(5rem, 15vw, 15rem);
-  font-variation-settings: "wdth" 70, "wght" 820;
-  line-height: 0.8;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-}
-
-.tool pre {
-  max-width: 100%;
-  max-height: 16rem;
-  margin: 0;
-  padding: 1rem;
-  overflow: auto;
-  border: 1px solid var(--line);
-  font: 0.9375rem/1.5 var(--mono);
-}
-
-.tool pre:focus-visible,
-.sliders input:focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 3px;
-}
-
-#css-word {
-  font-variation-settings: "wdth" var(--w, 100), "wght" var(--g, 800);
+  padding-top: 0.03em;
+  font-size: var(--fs);
+  font-weight: 900;
+  font-stretch: 62%;
+  font-kerning: none;
+  line-height: 0.76;
   white-space: nowrap;
+  user-select: none;
+}
+.name span {
+  position: absolute;
+  inset: 0;
+  padding-top: inherit;
+  color: var(--bg);
+  clip-path: inset(-10% -100% -10% calc(var(--split) * 1em));
 }
 
-.sliders {
+.hero-row {
+  position: relative;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 0.75rem 1.25rem;
+  flex: 1;
+  grid-template-columns: calc(var(--split) * var(--fs) - 48px) minmax(0, 1fr);
+  gap: 48px;
+  padding: clamp(24px, 4.4svh, 44px) 0 clamp(32px, 5.4svh, 52px);
+}
+
+.hero h1 {
+  max-width: 18ch;
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.12;
+}
+.hero p { max-width: 44ch; margin: 14px 0 26px; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.code-card {
+  align-self: end;
+  margin: 0 0 0 28px;
+  padding: 24px;
+  overflow-x: auto;
+  border-radius: 6px;
+  background: var(--bg);
+  font: 0.94rem/1.7 var(--font-code);
+  --focus: var(--bg);
+}
+.code-card code { font: inherit; }
+.code-card b { color: var(--accent); font-weight: inherit; }
+
+@media (min-width: 761px) {
+  .site-header:not(.solid) nav > a:not(.home) { color: var(--bg); --focus: var(--bg); }
+
+  /* The block slides in and the letters change colour as its edge passes them. */
+  .panel { animation: panel-in 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .name span { animation: name-in 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+}
+@media (min-width: 761px) and (max-width: 960px) {
+  .code-card { margin-left: 16px; padding: 16px; font-size: 0.75rem; }
+}
+@keyframes panel-in { from { transform: translateX(100%); } }
+@keyframes name-in {
+  from { clip-path: inset(-10% -100% -10% calc(100% + var(--m))); }
+}
+
+@media (max-width: 760px) {
+  .hero { padding-top: 76px; }
+  .panel, .name span { display: none; }
+  .hero-row { grid-template-columns: minmax(0, 1fr); gap: 36px; padding: 26px 0 0; }
+  .code-card {
+    align-self: end;
+    margin: 0 calc(-1 * var(--m));
+    padding: 28px var(--m);
+    border-radius: 0;
+    background: var(--accent);
+  }
+  .code-card code {
+    display: block;
+    padding: 20px;
+    overflow-x: auto;
+    border-radius: 6px;
+    background: var(--bg);
+  }
+}
+@media (max-width: 400px) { .code-card { font-size: 0.8rem; } }
+
+/* ---------- Work ---------- */
+
+.band { padding: clamp(72px, 10vw, 144px) var(--m); }
+
+.projects {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(56px, 7vw, 96px) clamp(24px, 4vw, 56px);
+  margin-top: clamp(36px, 5vw, 64px);
+}
+.project { display: flex; flex-direction: column; gap: 22px; }
+.project:first-child {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: end;
+  gap: clamp(24px, 4vw, 56px);
+}
+.project .shot { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.project .shot { transition: border-color 150ms; }
+.project .shot:hover { border-color: var(--accent); }
+.project img { width: 100%; }
+.project:not(:first-child) img { height: clamp(220px, 27vw, 380px); object-fit: cover; object-position: left top; }
+
+.project h3 {
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 1;
+}
+.project p { max-width: 52ch; margin-top: 12px; }
+.project p + p { margin-top: 8px; color: var(--muted); }
+.links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 14px; }
+.links a {
+  display: inline-flex;
   align-items: center;
-  width: min(100%, 28rem);
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
 }
+.links a:hover { color: var(--accent); }
 
-.sliders[hidden] {
-  display: none;
+/* ---------- Skills ---------- */
+
+.skills-band { padding-top: 0; }
+.skills { margin-top: clamp(28px, 4vw, 48px); }
+.skills > div {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: baseline;
+  gap: 6px clamp(24px, 4vw, 56px);
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
 }
-
-/* Square, flat sliders. */
-.sliders input {
-  appearance: none;
-  width: 100%;
-  height: 2.75rem;
-  margin: 0;
-  background: linear-gradient(var(--ink), var(--ink)) center / 100% 4px no-repeat;
-  cursor: pointer;
+.skills dt {
+  font-size: clamp(1.9rem, 4.4vw, 3.6rem);
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 1;
 }
+.skills dd { color: var(--muted); }
 
-.sliders input::-webkit-slider-thumb {
-  appearance: none;
-  width: 1.25rem;
-  height: 2.25rem;
-  border: 0;
-  border-radius: 0;
+/* ---------- About ---------- */
+
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(48px, 6vw, 88px) clamp(24px, 4vw, 56px);
+  background: var(--pale);
+  color: var(--bg);
+  --focus: var(--bg);
+}
+.about-text p { max-width: 54ch; margin-top: 18px; font-size: 1.15rem; }
+.about-text h2 + p { margin-top: 32px; }
+.certificate { align-self: end; padding-top: 24px; border-top: 3px solid var(--bg); }
+.certificate h3 {
+  font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 1.05;
+}
+.certificate p { margin-top: 10px; color: var(--pale-muted); }
+.certificate a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 8px;
+  font-weight: 600;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+.certificate a:hover { text-decoration-thickness: 4px; }
+
+/* ---------- Contact ---------- */
+
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(36px, 5vw, 72px) clamp(24px, 4vw, 56px);
   background: var(--accent);
+  color: var(--bg);
+  --focus: var(--bg);
+}
+.contact h2 { grid-column: 1 / -1; font-size: clamp(3.25rem, 11.5vw, 10.5rem); line-height: 0.86; }
+.contact-text p { max-width: 46ch; margin-bottom: 28px; font-size: 1.15rem; }
+.contact-text .button.outline { border-color: var(--bg); color: var(--bg); }
+.contact-text .button.outline:hover { background: var(--bg); color: var(--text); }
+.contact-form {
+  padding: clamp(20px, 2.6vw, 36px);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  --focus: var(--text);
+}
+.contact-form .button { width: 100%; }
+.form-status { min-height: 1.6em; margin-top: 12px; }
+.email-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-bottom: 28px; }
+.email-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: clamp(1.25rem, 3.4vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
 }
 
-.sliders input::-moz-range-thumb {
-  width: 1.25rem;
-  height: 2.25rem;
-  border: 0;
-  border-radius: 0;
-  background: var(--accent);
-}
+/* ---------- Footer ---------- */
 
-.rule {
-  font: 0.9375rem/1.5 var(--mono);
-}
-
-.tool-js {
-  padding: 0;
-  gap: 0;
-}
-
-.js-text {
+.site-footer {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1.25rem;
-  padding: clamp(1.5rem, 3vw, 2.5rem) var(--edge);
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 24px;
+  padding: 24px var(--m);
+  color: var(--muted);
 }
+.site-footer a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 5px; }
+.site-footer a:hover { color: var(--text); }
 
-.tool-js svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-@media (min-width: 900px) {
-  .tools {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-  }
-
-  #html-poster { grid-column: 1 / 6; }
-  #css-poster { grid-column: 6 / 13; border-left: 1px solid var(--line); }
-
-  #html-poster,
-  #css-poster {
-    min-height: 34rem;
-  }
-
-  /* The word stays at the top and the controls sit at the bottom. */
-  .tool-title + * {
-    margin-top: auto;
-  }
-
-  .tool-js {
-    grid-column: 1 / 13;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: stretch;
-  }
-}
-
-/* ---------- 13. Home: footer ---------- */
-.big-footer .footer-big {
-  font-size: 23.8cqi;
-  line-height: 0.8;
-}
-
-/* ---------- 14. Less movement ----------
-   For people who asked their device to reduce motion. */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition: none !important;
-  }
-
-  .shot:hover img {
-    transform: none;
-  }
+@media (max-width: 760px) {
+  .projects, .project:first-child, .skills > div, .about, .contact { grid-template-columns: minmax(0, 1fr); }
+  .project:not(:first-child) img { height: auto; }
 }
