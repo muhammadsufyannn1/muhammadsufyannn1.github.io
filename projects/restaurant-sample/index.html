@@ -4,15 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Karara, a sample restaurant website by Muhammad Sufyan</title>
-  <meta name="description" content="A sample website for a fast food restaurant in Gujar Khan, with a menu that sends orders to WhatsApp. Made by Muhammad Sufyan.">
+  <meta name="description" content="A sample website for a fast food restaurant in Gujar Khan, with a photo menu that sends orders to WhatsApp. Made by Muhammad Sufyan.">
   <!-- This restaurant is made up, so the page stays out of Google. Remove this line for a real client. -->
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#BF1D1D">
+  <meta name="theme-color" content="#14100D">
+  <meta property="og:title" content="Karara, a sample restaurant website">
+  <meta property="og:description" content="Pick from the menu and the order opens in WhatsApp, already written out.">
+  <meta property="og:image" content="https://muhammadsufyannn1.github.io/projects/restaurant-sample/images/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <svg width="0" height="0" class="defs" aria-hidden="true"><symbol id="i-burger" viewBox="0 0 100 100"><g stroke="#2A0E0B" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M18 68h64q2 18 -12 18h-40q-14 0 -12 -18Z" fill="#E08A2E"/><path d="M14 62q8 10 14 0q8 10 14 0q8 10 14 0q8 10 14 0q8 10 16 0v-6h-72Z" fill="#5DA83A"/><path d="M15 50q-1 -8 8 -7l54 0q9 0 8 7q0 8 -9 7h-52q-9 1 -9 -7Z" fill="#D9791B"/><path d="M17 42q0 -28 33 -28t33 28Z" fill="#F0A03C"/><path d="M36 27h.1M50 22h.1M64 28h.1" stroke="#FFF4DC" stroke-width="5"/></g></symbol><symbol id="i-broast" viewBox="0 0 100 100"><g stroke="#2A0E0B" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M30 70l-14 14q-7 -1 -6 6q7 6 11 0q6 -2 4 -7l12 -9Z" fill="#FFF4DC"/><path d="M28 74q-10 -24 12 -44q20 -20 38 -10q18 12 8 34q-10 20 -30 22q-10 0 -14 6q-8 2 -14 -8Z" fill="#D9791B"/><path d="M50 34q4 -6 10 -4M66 46q6 -2 8 4M44 54q6 -2 8 4M58 62q4 -4 9 -2" fill="none" stroke="#8C4408"/></g></symbol><symbol id="i-roll" viewBox="0 0 100 100"><g stroke="#2A0E0B" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M36 14q22 -8 34 6l-10 62q-10 10 -22 4Z" fill="#F0C889"/><path d="M34 18q16 -14 36 0q-4 10 -18 10t-18 -10Z" fill="#6FBE45"/><path d="M42 18h.1M52 16h.1M61 19h.1" stroke="#D8362B" stroke-width="7"/><path d="M33 48l34 6l-6 34q-12 8 -24 0Z" fill="#FFF4DC"/><path d="M36 60l28 5M36 72l26 5" stroke="#BF1D1D"/></g></symbol><symbol id="i-pizza" viewBox="0 0 100 100"><g stroke="#2A0E0B" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M14 26q36 -20 72 0l-36 64Z" fill="#FFD23F"/><path d="M10 28q40 -26 80 0q2 -12 -8 -16q-32 -14 -64 0q-10 4 -8 16Z" fill="#E08A2E"/><circle cx="40" cy="40" r="7" fill="#D8362B"/><circle cx="60" cy="38" r="7" fill="#D8362B"/><circle cx="50" cy="60" r="7" fill="#D8362B"/></g></symbol><symbol id="i-fries" viewBox="0 0 100 100"><g stroke="#2A0E0B" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M28 44l-4 -30h10l3 26l2 -32h10l0 32l4 -30h10l-3 30l8 -24l9 4l-9 30Z" fill="#FFD23F"/><path d="M20 42q30 14 60 0l-7 46h-46Z" fill="#BF1D1D"/><path d="M50 60l6 6l-6 6l-6 -6Z" fill="#FFC52E"/></g></symbol><symbol id="i-drink" viewBox="0 0 100 100"><g stroke="#2A0E0B" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M58 28l8 -20h12" fill="none"/><path d="M26 30h48l-6 58q-18 6 -36 0Z" fill="#0E5F47"/><path d="M22 22h56v9h-56Z" fill="#FFF4DC"/><path d="M29 50h42l-2 16h-38Z" fill="#FFC52E"/></g></symbol></svg>
   <a class="skip" href="#menu">Skip to the menu</a>
   <p class="sample">Sample website by <a href="https://muhammadsufyannn1.github.io/">Muhammad Sufyan</a>. The restaurant, menu and prices are made up.</p>
 
@@ -27,34 +30,29 @@
 
   <main>
     <section class="hero" id="home">
+      <p class="big-name" aria-hidden="true">KARARA</p>
+      <img class="burger" src="images/burger-cutout.webp" srcset="images/burger-cutout-small.webp 620w, images/burger-cutout.webp 940w" sizes="(max-width: 860px) min(82vw, 460px), 47vw" width="940" height="787" fetchpriority="high" alt="Double smash burger with melted cheese, tomato, lettuce and crisps">
       <div class="hero-text">
-        <h1>Zinger so crispy, GT Road hears it</h1>
-        <p>Burgers, broast and rolls, fresh from noon until 2 at night.</p>
-        <div class="actions">
-          <a class="button" href="#menu">See the menu</a>
-          <a class="button outline" href="#visit">Find us</a>
-        </div>
+        <h1>Hot, crispy and made to order</h1>
+        <p>Burgers, broast and shawarma in Gujar Khan, from noon until 2 at night.</p>
+        <a class="button" href="#menu">See the menu</a>
       </div>
-      <div class="art"><svg viewBox="0 0 630 610" role="img" aria-label="Drawing of a tall zinger burger with crispy chicken, cheese and salad">
-<path d="M577.0 300.0A42 42 0 0 1 564.2 381.0A42 42 0 0 1 527.0 454.0A42 42 0 0 1 469.0 512.0A42 42 0 0 1 396.0 549.2A42 42 0 0 1 315.0 562.0A42 42 0 0 1 234.0 549.2A42 42 0 0 1 161.0 512.0A42 42 0 0 1 103.0 454.0A42 42 0 0 1 65.8 381.0A42 42 0 0 1 53.0 300.0A42 42 0 0 1 65.8 219.0A42 42 0 0 1 103.0 146.0A42 42 0 0 1 161.0 88.0A42 42 0 0 1 234.0 50.8A42 42 0 0 1 315.0 38.0A42 42 0 0 1 396.0 50.8A42 42 0 0 1 469.0 88.0A42 42 0 0 1 527.0 146.0A42 42 0 0 1 564.2 219.0A42 42 0 0 1 577.0 300.0Z" fill="#0E5F47"/><path d="M547.0 300.0A37 37 0 0 1 535.6 371.7A37 37 0 0 1 502.7 436.4A37 37 0 0 1 451.4 487.7A37 37 0 0 1 386.7 520.6A37 37 0 0 1 315.0 532.0A37 37 0 0 1 243.3 520.6A37 37 0 0 1 178.6 487.7A37 37 0 0 1 127.3 436.4A37 37 0 0 1 94.4 371.7A37 37 0 0 1 83.0 300.0A37 37 0 0 1 94.4 228.3A37 37 0 0 1 127.3 163.6A37 37 0 0 1 178.6 112.3A37 37 0 0 1 243.3 79.4A37 37 0 0 1 315.0 68.0A37 37 0 0 1 386.7 79.4A37 37 0 0 1 451.4 112.3A37 37 0 0 1 502.7 163.6A37 37 0 0 1 535.6 228.3A37 37 0 0 1 547.0 300.0Z" fill="#FFC52E"/><path d="M491.0 300.0A28 28 0 0 1 482.4 354.4A28 28 0 0 1 457.4 403.5A28 28 0 0 1 418.5 442.4A28 28 0 0 1 369.4 467.4A28 28 0 0 1 315.0 476.0A28 28 0 0 1 260.6 467.4A28 28 0 0 1 211.5 442.4A28 28 0 0 1 172.6 403.5A28 28 0 0 1 147.6 354.4A28 28 0 0 1 139.0 300.0A28 28 0 0 1 147.6 245.6A28 28 0 0 1 172.6 196.5A28 28 0 0 1 211.5 157.6A28 28 0 0 1 260.6 132.6A28 28 0 0 1 315.0 124.0A28 28 0 0 1 369.4 132.6A28 28 0 0 1 418.5 157.6A28 28 0 0 1 457.4 196.5A28 28 0 0 1 482.4 245.6A28 28 0 0 1 491.0 300.0Z" fill="#FFF4DC"/>
-<g stroke="#2A0E0B" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
-<path d="M150 418h330q6 78 -58 84q-107 9 -214 0q-64 -6 -58 -84Z" fill="#E08A2E"/>
-<path d="M146 400q18.8 46.0 37.6 0q18.8 20.7 37.6 0q18.8 46.0 37.6 0q18.8 20.7 37.6 0q18.8 46.0 37.6 0q18.8 20.7 37.6 0q18.8 46.0 37.6 0q18.8 20.7 37.6 0q18.8 46.0 37.6 0l0 -26h-338Z" fill="#5DA83A"/>
-<path d="M168 372h294v20q-147 14 -294 0Z" fill="#D8362B"/>
-<path d="M140 329.0Q134 296 162 292Q184 283 206 291Q228 282 249 289Q271 287 293 290Q315 283 337 289Q359 280 381 292Q402 288 424 290Q446 282 468 295Q500 294 490 329.0Q498 362 468 366Q446 371 424 365Q402 371 381 368Q359 370 337 363Q315 373 293 362Q271 379 249 368Q228 370 206 365Q184 370 162 364Q130 364 140 329.0Z" fill="#D9791B"/>
-<path d="M150 286h330l-60 20l-26 46l-34 -44l-70 -4l-30 32l-26 -34Z" fill="#FFD23F"/>
-<path d="M142 270q21.6 40.0 43.2 0q21.6 18.0 43.2 0q21.6 40.0 43.2 0q21.6 18.0 43.2 0q21.6 40.0 43.2 0q21.6 18.0 43.2 0q21.6 40.0 43.2 0q21.6 18.0 43.2 0l-4 -28h-338Z" fill="#6FBE45"/>
-<path d="M148 244q-2 -150 167 -150t167 150q-167 22 -334 0Z" fill="#F0A03C"/>
-</g>
-<g fill="none" stroke="#8C4408" stroke-width="5" stroke-linecap="round"><path d="M285 319q6 -7 13 -1"/><path d="M217 346q6 -7 13 -1"/><path d="M367 330q6 -7 13 -1"/><path d="M244 305q6 -7 13 -1"/><path d="M199 301q6 -7 13 -1"/><path d="M370 335q6 -7 13 -1"/><path d="M313 351q6 -7 13 -1"/><path d="M195 314q6 -7 13 -1"/><path d="M431 334q6 -7 13 -1"/><path d="M349 317q6 -7 13 -1"/><path d="M253 352q6 -7 13 -1"/><path d="M219 316q6 -7 13 -1"/><path d="M274 301q6 -7 13 -1"/><path d="M298 351q6 -7 13 -1"/><path d="M304 312q6 -7 13 -1"/><path d="M249 319q6 -7 13 -1"/><path d="M313 340q6 -7 13 -1"/><path d="M355 305q6 -7 13 -1"/><path d="M337 342q6 -7 13 -1"/><path d="M363 332q6 -7 13 -1"/><path d="M292 311q6 -7 13 -1"/><path d="M291 330q6 -7 13 -1"/><path d="M308 305q6 -7 13 -1"/><path d="M445 319q6 -7 13 -1"/><path d="M168 318q6 -7 13 -1"/><path d="M324 348q6 -7 13 -1"/></g>
-<path d="M184 212q8 -72 74 -90" fill="none" stroke="#FFD08A" stroke-width="13" stroke-linecap="round"/>
-<g fill="#FFF4DC"><ellipse cx="215" cy="170" rx="9" ry="5" transform="rotate(-30 215 170)"/><ellipse cx="262" cy="140" rx="9" ry="5" transform="rotate(-15 262 140)"/><ellipse cx="315" cy="128" rx="9" ry="5" transform="rotate(0 315 128)"/><ellipse cx="368" cy="142" rx="9" ry="5" transform="rotate(18 368 142)"/><ellipse cx="415" cy="172" rx="9" ry="5" transform="rotate(30 415 172)"/><ellipse cx="290" cy="176" rx="9" ry="5" transform="rotate(-10 290 176)"/><ellipse cx="345" cy="178" rx="9" ry="5" transform="rotate(12 345 178)"/><ellipse cx="240" cy="200" rx="9" ry="5" transform="rotate(-25 240 200)"/><ellipse cx="392" cy="205" rx="9" ry="5" transform="rotate(20 392 205)"/></g></svg></div>
+      <div class="hero-offer">
+        <p class="price-star"><span>Rs</span> 690</p>
+        <p class="offer-name">Double smash burger</p>
+        <button class="button" id="hero-add" type="button">Add to order</button>
+      </div>
     </section>
-    <div class="strip" aria-hidden="true"></div>
+
+    <ul class="facts">
+      <li>Open until 2 am</li>
+      <li>Pickup or delivery</li>
+      <li>Order on WhatsApp</li>
+    </ul>
 
     <div class="shop">
       <section id="menu" aria-labelledby="menu-title">
-        <h2 id="menu-title">Menu</h2>
+        <h2 id="menu-title">What are you craving?</h2>
         <div class="filters" id="filters" role="group" aria-label="Show a part of the menu"></div>
         <ul class="items" id="items"></ul>
         <noscript><p>Please turn on JavaScript to see the menu.</p></noscript>
@@ -87,19 +85,31 @@
       </section>
     </div>
 
-    <div class="strip" aria-hidden="true"></div>
+    <section class="deal" aria-labelledby="deal-title">
+      <img src="images/tray-deal.webp" width="1396" height="808" loading="lazy" alt="A tray with a burger, crinkle fries and a cold drink">
+      <div>
+        <h2 id="deal-title">The tray deal</h2>
+        <p>Crispy patty burger, fries and a cold drink.</p>
+        <p class="deal-price"><strong>Rs 590</strong> <span>Rs 80 less than buying them one by one</span></p>
+        <button class="button" id="deal-add" type="button">Add the tray</button>
+      </div>
+    </section>
+
     <section class="visit" id="visit" aria-labelledby="visit-title">
-      <h2 id="visit-title">Come hungry</h2>
-      <dl>
-        <div><dt>Where</dt><dd>GT Road, Gujar Khan</dd></div>
-        <div><dt>When</dt><dd>Every day, 12 noon to 2 am<br><span id="open-now"></span></dd></div>
-        <div><dt>How to order</dt><dd>At the counter, or on WhatsApp from this page</dd></div>
-      </dl>
+      <div>
+        <h2 id="visit-title">Come hungry</h2>
+        <dl>
+          <div><dt>Where</dt><dd>GT Road, Gujar Khan</dd></div>
+          <div><dt>When</dt><dd>Every day, 12 noon to 2 am<br><span id="open-now"></span></dd></div>
+        </dl>
+      </div>
+      <img src="images/broast-cutout.webp" width="686" height="497" loading="lazy" alt="Paper basket of crispy golden broast">
     </section>
   </main>
 
   <footer>
     <p>Karara is a sample made by <a href="https://muhammadsufyannn1.github.io/#contact">Muhammad Sufyan</a>. Want one for your restaurant? Send him a message.</p>
+    <p class="credits">Food photos are public domain or CC0, from Wikimedia Commons.</p>
   </footer>
 
   <a class="order-bar" id="order-bar" href="#order" hidden><span id="bar-count"></span><strong id="bar-total"></strong></a>

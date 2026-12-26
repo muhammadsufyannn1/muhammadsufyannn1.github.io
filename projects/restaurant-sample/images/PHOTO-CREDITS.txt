@@ -1,0 +1,13 @@
+Food photos from Wikimedia Commons. All are CC0 or public domain, so they are free for business use.
+They were cropped and colour corrected. One burnt chip was retouched in the tray photo.
+
+burger-cutouts, double-smash  "Burger, Fries, and Juice", Javier Molina, CC0
+crispy-patty                  "Veggie burger on plate", Markus Spiske, CC0
+quarter-broast                "Chicken Broast", Miansari66, public domain
+full-broast, broast-cutout    "Fried Chicken", Brian Chan, CC0
+shawarma                      "Chicken Shawarma Wrap - Lavash", Andy Li, CC0
+pizza                         "Margherita PIzza", Thomas Schweighofer, CC0
+masala-fries                  "Truffle Fries", Stephanie McCabe, CC0
+cold-drink, tray-deal         "Fast Food for Lunch", Christopher Flowers, CC0
+
+For a real restaurant, replace them with photos of its own food.
