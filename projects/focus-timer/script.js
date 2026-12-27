@@ -77,7 +77,9 @@ function draw() {
 
   $("timer").dataset.mode = state.mode;
   $("mode-title").textContent = name;
-  $("time").textContent = clock;
+  const colon = document.createElement("span"); // the colon gets its own, narrower width
+  colon.textContent = ":";
+  $("time").replaceChildren(clock.slice(0, -3), colon, clock.slice(-2));
   $("time").classList.toggle("long", minutes > 99);
   $("bar").style.transform = `scaleX(${Math.max(0, 1 - timeLeft() / fullTime())})`;
   $("toggle").textContent = running ? "Pause" : state.remaining < fullTime() ? "Resume" : "Start";

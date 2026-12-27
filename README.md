@@ -5,19 +5,20 @@ Plain HTML, CSS and JavaScript. No install and no build step: open `index.html` 
 ## Files
 
 - `index.html`: the portfolio page
-- `css/base.css`: colours, font, buttons and form fields, shared by every page
-- `css/style.css`: the portfolio layout
-- `js/main.js`: contact form, email, header and footer
+- `css/style.css`: everything the portfolio page looks like
+- `css/base.css`: colours, font, buttons, form fields and the top bar for the three tools in `projects/`
+- `js/main.js`: phone menu, contact form, email and footer
 - `projects/`: sample clothing shop, sample restaurant website, budget tracker, contrast checker and focus timer, each with its own HTML, CSS and JavaScript
-- `images/`: project screenshots
-- `fonts/`: the Archivo font and its licence
+- `images/work/`: project screenshots. Files with `small` in the name are shown on phones
+- `fonts/`: Archivo, used by the portfolio and the tools, with its licence
 
 ## Common changes
 
 - **Change the email:** search for `mailto:` in `index.html` and change both the link and the text.
 - **Contact form:** messages go to the Formspree address in the `<form>` in `index.html`.
-- **Change colours:** edit the values under `:root` in `css/base.css`.
-- **Add a project:** copy one `<article>` in the Work section of `index.html`.
+- **Change colours:** edit the values under `:root` in `css/style.css`. The tools use the same values in `css/base.css`.
+- **Add a project:** copy one `<article>` in the projects section of `index.html`
+- **Add a CV:** follow the note in the About section of `index.html`.
 
 ## Online
 

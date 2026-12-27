@@ -79,32 +79,55 @@ form.addEventListener("submit", async (event) => {
     if (!response.ok) throw new Error("Formspree answered " + response.status);
     form.reset();
     formStatus.textContent = "Your message was sent. Thank you.";
+    formStatus.dataset.state = "sent"; // only sets the colour of the message
   } catch {
     // The text stays in the form, so nothing has to be typed again.
-    formStatus.textContent = "Your message was not sent. Please try again, or write to me on LinkedIn.";
+    formStatus.dataset.state = "failed";
+    formStatus.textContent = "Your message was not sent. Please try again, or email me at msufyannn1@gmail.com.";
   }
   sendButton.disabled = false;
   sendButton.textContent = "Send message";
 });
 
-// ---------- Header: solid background once the page scrolls ----------
+// ---------- Phone menu ----------
 const header = document.getElementById("header");
+const menuButton = document.getElementById("menu-button");
 
-function updateHeader() {
-  header.classList.toggle("solid", window.scrollY > 24);
+function setMenu(open) {
+  header.classList.toggle("open", open);
+  menuButton.setAttribute("aria-expanded", String(open));
+  menuButton.textContent = open ? "Close" : "Menu";
 }
-updateHeader();
-window.addEventListener("scroll", updateHeader, { passive: true });
+menuButton.addEventListener("click", () => setMenu(!header.classList.contains("open")));
+document.getElementById("menu").addEventListener("click", () => setMenu(false));
+document.addEventListener("click", (event) => {
+  if (!header.contains(event.target)) setMenu(false);
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && header.classList.contains("open")) {
+    setMenu(false);
+    menuButton.focus();
+  }
+});
 
 // ---------- Header: underline the section being read ----------
-const links = document.querySelectorAll('.site-header a[href^="#"]:not(.home)');
+const links = document.querySelectorAll("#menu a");
 
 const observer = new IntersectionObserver((entries) => {
   for (const entry of entries) {
-    const link = document.querySelector(`.site-header a[href="#${entry.target.id}"]`);
+    const link = document.querySelector(`#menu a[href="#${entry.target.id}"]`);
     if (entry.isIntersecting) link.setAttribute("aria-current", "true");
     else link.removeAttribute("aria-current");
   }
 }, { rootMargin: "-45% 0px -54% 0px" }); // a thin line across the middle of the screen
 
 links.forEach((link) => observer.observe(document.querySelector(link.getAttribute("href"))));
+
+// ---------- Header: lighter at the top, page colour once the first block has scrolled away ----------
+const hero = document.getElementById("top");
+function paintHeader() {
+  header.classList.toggle("past", hero.getBoundingClientRect().bottom < header.offsetHeight);
+}
+paintHeader();
+window.addEventListener("scroll", paintHeader, { passive: true });
+window.addEventListener("resize", paintHeader);

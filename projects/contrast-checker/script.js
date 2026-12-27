@@ -76,7 +76,7 @@ for (const name of ["text", "back"]) {
   // Only complain once the person has finished typing.
   $(name + "-hex").addEventListener("change", (event) => {
     if (cleanHex(event.target.value)) event.target.value = colours[name];
-    else setError(name, "Use a hex colour like #9A7BFF.");
+    else setError(name, "Use a hex colour like #a08ee6.");
   });
 }
 

@@ -1,36 +1,35 @@
-.budget { padding: 0 var(--m) 120px; }
+.budget { padding: clamp(28px, 4vw, 56px) var(--m) 120px; }
 .top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 40px; }
-h1.display { font-size: clamp(2.75rem, 6vw, 5.25rem); }
 .currency { width: 200px; }
 
+/* What is left is the one big number on the page */
 .totals {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
   gap: 24px;
-  margin: 28px calc(-1 * var(--m)) 0;
-  padding: 26px var(--m);
-  background: var(--accent);
-  color: var(--bg);
+  margin: clamp(24px, 3vw, 40px) 0 0;
+  padding: 24px 0 28px;
+  border-block: 1px solid var(--line);
 }
-.totals dt { font-weight: 600; }
+.totals dt { color: var(--muted); }
 .totals dd {
   overflow-wrap: anywhere;
-  font-size: clamp(1.4rem, 2.6vw, 2.25rem);
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
   font-weight: 800;
   font-stretch: 75%;
-  line-height: 1.1;
-  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
 }
-.totals .left dd { font-size: clamp(2.5rem, 6.4vw, 5.5rem); font-weight: 900; font-stretch: 62%; line-height: 0.95; }
+.totals .left dd { color: var(--accent); font-size: clamp(3rem, 7.4vw, 6.5rem); font-weight: 900; font-stretch: 62%; line-height: 0.95; }
 
 .columns { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); margin-top: 40px; }
-h2 { font-size: 1.6rem; font-weight: 800; font-stretch: 75%; line-height: 1.1; }
+h2 { font-size: 2rem; }
 
 form { align-self: start; }
-fieldset { display: grid; grid-template-columns: 1fr 1fr; margin: 18px 0; padding: 0; border: 1px solid var(--control); border-radius: 4px; }
+fieldset { display: grid; grid-template-columns: 1fr 1fr; margin: 18px 0; padding: 0; border: 1px solid var(--control); border-radius: 3px; }
 fieldset label { position: relative; }
 fieldset input { position: absolute; inset: 0; min-height: 0; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-fieldset span { display: grid; place-items: center; min-height: 46px; border-radius: 3px; font-weight: 600; }
+fieldset span { display: grid; place-items: center; min-height: 46px; border-radius: 2px; font-weight: 600; }
 fieldset input:checked + span { background: var(--text); color: var(--bg); }
 fieldset input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 3px; }
 form .button { width: 100%; }
@@ -50,7 +49,7 @@ form .button { width: 100%; }
 }
 #list .entry-name { overflow-wrap: anywhere; font-weight: 600; }
 #list .entry-meta { color: var(--muted); font-size: 0.94rem; }
-#list .entry-amount { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+#list .entry-amount { font-weight: 600; text-align: right; }
 #list .income { color: var(--accent); }
 #list button {
   min-height: 44px;
@@ -80,7 +79,7 @@ form .button { width: 100%; }
   gap: 20px;
   width: min(440px, calc(100% - 32px));
   padding: 10px 10px 10px 20px;
-  border-radius: 6px;
+  border-radius: 3px;
   background: var(--text);
   color: var(--bg);
   transform: translateX(-50%);

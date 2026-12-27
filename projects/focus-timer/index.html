@@ -7,7 +7,7 @@
   <meta name="description" content="A simple online focus timer for work sessions and breaks. Set your own lengths, and it stays accurate in a background tab.">
   <link rel="canonical" href="https://muhammadsufyannn1.github.io/projects/focus-timer/">
   <meta name="author" content="Muhammad Sufyan">
-  <meta name="theme-color" content="#0E0B16">
+  <meta name="theme-color" content="#130F26">
 
   <!-- The card shown when the link is shared on LinkedIn, WhatsApp, X and others -->
   <meta property="og:type" content="website">
@@ -28,14 +28,16 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <header class="tool-bar">
+    <a class="logo" href="../../index.html" aria-label="Muhammad Sufyan, home page"><svg class="mark" viewBox="0 0 48 32" width="42" height="28" aria-hidden="true"><path d="M3 28V5l8.5 11L20 5v23h23V16.5H29V5h15"/></svg><span>Muhammad Sufyan</span></a>
+    <a href="../../index.html#work">All projects</a>
+  </header>
   <main class="timer" id="timer" data-mode="focus">
-    <div class="tool-bar">
-      <a href="../../index.html#work">Back to portfolio</a>
-      <span id="sessions"></span>
-    </div>
-
     <div class="clock">
-      <h1 id="mode-title">Focus</h1>
+      <div class="clock-head">
+        <h1 id="mode-title">Focus</h1>
+        <span id="sessions"></span>
+      </div>
       <p class="time" id="time" role="timer" aria-live="off">25:00</p>
       <div class="track" aria-hidden="true"><div id="bar"></div></div>
       <div class="buttons">

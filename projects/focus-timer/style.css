@@ -1,42 +1,66 @@
+/* Violet while you work. The page turns light for the break, so you can tell from across the room. */
 .timer {
+  --ink: #f6f3ff;
+  --ground: var(--violet);
+  --quiet: #d6ccf0;
+  --edge: #7f6cc9;
+  --bar: var(--accent);
+  --focus: #ffffff;
   display: flex;
   flex-direction: column;
-  min-height: 100svh;
   padding-bottom: 28px;
-  background: var(--accent);
-  color: var(--bg);
-  --focus: var(--bg);
+  background: var(--ground);
+  color: var(--ink);
   transition: background-color 200ms;
 }
-.timer[data-mode="break"] { background: var(--pale); }
-.tool-bar { font-weight: 500; }
+.timer[data-mode="break"] {
+  --ink: #130f26;
+  --ground: var(--paper);
+  --quiet: #4d4570;
+  --edge: #7a6fa8;
+  --bar: #3a2390;
+  --focus: #3a2390;
+  --error: #b3261e;
+}
 
-.clock { flex: 1; display: grid; align-content: center; padding: 12px var(--m); }
-.clock h1 { font-size: clamp(1.75rem, 3.4vw, 3rem); font-weight: 800; font-stretch: 75%; line-height: 1; }
+.clock { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; padding: 28px var(--m); }
+.clock-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; }
+.clock h1 { font-size: clamp(1.75rem, 3.4vw, 3rem); }
+#sessions { color: var(--quiet); }
 .time {
-  margin-top: 0.1em;
-  font-size: min(33vw, 50svh);
+  margin: 0.12em 0 0 -0.01em;
+  font-size: min(41vw, 54svh, 640px);
   font-weight: 900;
   font-stretch: 62%;
   line-height: 0.82;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: tabular-nums; /* every digit is as wide as the next, so the time does not wobble */
   white-space: nowrap;
 }
-.time.long { font-size: min(26vw, 50svh); }
+.time span { font-variant-numeric: proportional-nums; }
+.time.long { font-size: min(33vw, 54svh, 520px); }
 
-.track { height: 8px; margin-top: clamp(20px, 3vw, 36px); overflow: hidden; border: 1px solid var(--bg); }
-#bar { height: 100%; background: var(--bg); transform-origin: left; }
+.track { height: 6px; margin-top: clamp(20px, 3vw, 36px); overflow: hidden; border-radius: 3px; background: color-mix(in srgb, var(--ink) 18%, transparent); }
+#bar { height: 100%; background: var(--bar); transform-origin: left; }
 
-.buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-.buttons .button { background: var(--bg); color: var(--text); }
-.buttons .button:hover { background: var(--surface); }
-.buttons .button.outline { border-color: var(--bg); background: transparent; color: var(--bg); }
-.buttons .button.outline:hover { background: var(--bg); color: var(--text); }
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.buttons .button.outline { border-color: var(--edge); color: var(--ink); }
+.buttons .button.outline:hover { border-color: var(--ink); }
+#toggle { background: var(--paper); color: #130f26; }
+#toggle:hover { background: #f6f3ff; }
+.timer[data-mode="break"] #toggle { background: var(--bar); color: #fff; }
+.timer[data-mode="break"] #toggle:hover { background: var(--ink); }
 #toggle { min-width: 120px; }
 .message { min-height: 1.6em; margin-top: 14px; font-weight: 600; }
 
 .settings { display: grid; grid-template-columns: repeat(2, minmax(0, 180px)); gap: 6px 16px; padding: 0 var(--m); }
-.settings label { color: var(--bg); }
-.settings input { border-color: var(--bg); background: transparent; color: var(--bg); color-scheme: light; font-weight: 600; }
-.settings input:hover { border-color: var(--bg); }
-.settings .error { grid-column: 1 / -1; color: var(--bg); font-weight: 600; }
+.settings label { color: var(--quiet); }
+.settings input { border-color: var(--edge); background: transparent; color: var(--ink); }
+.timer[data-mode="break"] .settings input { background: #fff; color-scheme: light; }
+.settings input:hover { border-color: var(--ink); }
+.settings .error { grid-column: 1 / -1; }
+
+@media (max-width: 420px) {
+  .buttons { gap: 8px; }
+  .buttons .button { flex: 1 1 auto; padding-inline: 12px; }
+  #toggle { min-width: 92px; }
+}

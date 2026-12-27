@@ -1,4 +1,5 @@
-/* Shared by the portfolio and the three projects: colours, font, buttons, fields. */
+/* Shared by the three tools: colours, font, buttons, fields and the top bar.
+   The colours match the portfolio page in css/style.css. */
 
 @font-face {
   font-family: "Archivo";
@@ -11,24 +12,23 @@
 :root {
   color-scheme: dark;
 
-  --bg: #0E0B16;
-  --surface: #191425;
-  --text: #F4F1FA;
-  --muted: #ABA3BD;
-  --accent: #9A7BFF;
-  --accent-hover: #B19AFF;
-  --pale: #EAE5F6;
-  --pale-muted: #524A66;
-  --control: #7C7394;
-  --line: #332B47;
-  --error: #FFA8A8;
+  --bg: #130f26;
+  --surface: #1e1839;
+  --text: #f6f3ff;
+  --muted: #bcb4dc;
+  --accent: #a08ee6;
+  --accent-hover: #c0b2f5;
+  --violet: #3a2390;
+  --paper: #d6ccf0;
+  --control: #8478b8;
+  --line: #3b3363;
+  --error: #ffb0a8;
 
   --font: "Archivo", "Arial Narrow", Arial, sans-serif;
-  --font-code: ui-monospace, "Cascadia Code", Consolas, monospace;
 
   /* Page margin. On very wide screens it grows so the content stays centred. */
-  --m: max(clamp(20px, 4.5vw, 72px), calc((100vw - 1440px) / 2));
-  --focus: var(--text);
+  --m: max(clamp(20px, 4vw, 56px), calc((100vw - 1364px) / 2));
+  --focus: var(--accent);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -40,6 +40,9 @@ html {
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
   margin: 0;
   overflow-x: clip;
   background: var(--bg);
@@ -49,19 +52,18 @@ body {
 
 h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
 ul { padding: 0; list-style: none; }
-h1, h2, h3 { text-wrap: balance; }
+h1, h2, h3 { font-weight: 900; font-stretch: 62%; line-height: 0.95; text-wrap: balance; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
+main { flex: 1; min-width: 0; }
 [hidden] { display: none !important; }
 
-/* Big condensed titles */
+/* Page titles */
 .display {
   min-width: 0;
   overflow-wrap: break-word;
-  font-size: clamp(2.75rem, 7vw, 6rem);
-  font-weight: 900;
-  font-stretch: 62%;
-  line-height: 0.92;
+  font-size: clamp(3rem, 7vw, 6rem);
+  line-height: 0.9;
 }
 
 :focus-visible {
@@ -99,7 +101,7 @@ a { color: inherit; }
   min-height: 48px;
   padding: 10px 22px;
   border: 1px solid transparent;
-  border-radius: 4px;
+  border-radius: 3px;
   background: var(--accent);
   color: var(--bg);
   font: 600 1rem/1.2 var(--font);
@@ -129,7 +131,7 @@ input, select, textarea {
   min-height: 48px;
   padding: 10px 14px;
   border: 1px solid var(--control);
-  border-radius: 4px;
+  border-radius: 3px;
   background: var(--surface);
   color: var(--text);
   font: 400 1rem/1.4 var(--font);
@@ -139,23 +141,21 @@ textarea { display: block; min-height: 140px; resize: vertical; }
 [aria-invalid="true"] { border-color: var(--error); }
 .error { min-height: 1.5em; margin-bottom: 6px; color: var(--error); font-size: 0.94rem; line-height: 1.5; }
 
-/* Top bar on the project pages */
+/* Top bar: the same logo as the portfolio, and the way back */
 .tool-bar {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 4px 24px;
-  min-height: 72px;
-  padding: 8px var(--m);
+  gap: 4px 20px;
+  min-height: 68px;
+  padding: 0 var(--m);
+  border-bottom: 1px solid var(--line);
 }
-.tool-bar a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-weight: 500;
-  text-underline-offset: 4px;
-}
+.tool-bar a { display: inline-flex; align-items: center; min-height: 48px; text-underline-offset: 0.25em; }
+.tool-bar a:hover { color: var(--accent-hover); }
+.tool-bar .logo { gap: 14px; font-weight: 700; text-decoration: none; }
+.mark path { fill: none; stroke: var(--accent); stroke-width: 4.5; stroke-miterlimit: 10; }
+@media (max-width: 420px) { .tool-bar { min-height: 60px; } .tool-bar .logo { gap: 10px; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
