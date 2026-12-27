@@ -3,96 +3,105 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Thand | Winter clothes, picked by temperature</title>
-<meta name="description" content="A sample online clothing shop by Muhammad Sufyan. Shawls, knits and boots, picked by how cold it is outside.">
+<title>Thand | Winter clothes for men</title>
+<meta name="description" content="A sample online clothing shop by Muhammad Sufyan. Coats, knitwear and boots for men, priced in rupees for Pakistan and US dollars for everywhere else.">
 <!-- This shop is made up, so the page stays out of Google. Remove the next line for a real client. -->
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#ffffff">
-<meta property="og:title" content="Thand, a sample online clothing shop">
-<meta property="og:description" content="Pick clothes by how cold it is outside. Pay cash at the door or order on WhatsApp.">
-<meta property="og:image" content="https://muhammadsufyannn1.github.io/projects/thand/images/share.jpg">
+<meta name="theme-color" content="#161513">
+<meta property="og:title" content="Thand, a sample online clothing shop for men">
+<meta property="og:description" content="Coats, knitwear and boots, delivered in Pakistan and worldwide.">
+<meta property="og:image" content="https://muhammadsufyannn1.github.io/projects/thand/images/share.jpg?v=2">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<!-- Raise the number after ?v= whenever the file changes, so nobody sees an old saved copy. -->
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <a class="skip" href="#view">Skip to the clothes</a>
 
-<p class="sample">This is a sample shop designed and built by <a href="../../index.html">Muhammad Sufyan</a>. Nothing here is really for sale.</p>
+<svg hidden>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l1 13H4zM8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20S4 15.2 4 9.4A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.4C20 15.2 12 20 12 20z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5 21 21"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+</svg>
+
+<div class="sample">
+  <p>Sample shop by <a href="../../index.html">Muhammad Sufyan</a>. Nothing here is really for sale.</p>
+  <label><span>Deliver to</span> <select id="region"><option value="pakistan">Pakistan, Rs</option><option value="world">Worldwide, US$</option></select></label>
+</div>
 
 <header class="top">
-  <button class="menu-btn" type="button" data-open="menu">Menu</button>
-  <nav class="links" aria-label="Shop">
-    <a href="#/women">Women</a><a href="#/men">Men</a><a href="#/shoes">Shoes</a><a href="#/sale">Sale</a>
-  </nav>
+  <button class="icon menu-btn" type="button" data-open="menu" aria-label="Menu"><svg><use href="#i-menu"/></svg></button>
   <a class="logo" href="#/" aria-label="Thand, home">Thand</a>
+  <nav class="links" aria-label="Shop">
+    <a href="#/coats">Coats</a><a href="#/tailoring">Tailoring</a><a href="#/knitwear">Knitwear</a><a href="#/shirts">Shirts</a><a href="#/trousers">Trousers</a><a href="#/shoes">Shoes</a><a href="#/sale">Sale</a>
+  </nav>
   <div class="tools">
-    <button class="wide" type="button" data-open="search">Search</button>
-    <a class="wide" href="#/saved">Saved <span data-saved></span></a>
-    <button type="button" data-open="bag">Bag <span data-count>0</span></button>
+    <button class="find" type="button" data-open="search"><svg><use href="#i-search"/></svg><span>Search the shop</span></button>
+    <a class="icon" href="#/saved" aria-label="Saved"><svg><use href="#i-heart"/></svg><b data-saved></b></a>
+    <button class="icon" type="button" data-open="bag" aria-label="Bag"><svg><use href="#i-bag"/></svg><b data-count></b></button>
   </div>
 </header>
 
 <main id="view" tabindex="-1">
   <div id="home">
     <section class="hero" aria-labelledby="hero-title">
-      <img class="hero-back" src="images/hero.webp" width="2074" height="1455" alt="A woman wrapped in a long striped shawl, looking out over blue hills" fetchpriority="high">
-      <h1 id="hero-title"><span>Thand</span> <span>hai.</span></h1>
-      <img class="hero-front" src="images/hero-front.webp" width="2074" height="1455" alt="">
-      <div class="hero-foot">
-        <p>Shawls, knits and boots for a proper Potohar winter.</p>
-        <div class="row"><a class="btn light" href="#/women">Shop women</a><a class="btn light" href="#/men">Shop men</a></div>
+      <div class="stage">
+        <img class="man" src="images/hero-man.webp" srcset="images/hero-man-s.webp 663w, images/hero-man.webp 1070w" sizes="(max-width: 760px) 100vw, 70vh" width="1070" height="1265" alt="A man in a black wool peacoat holding the collar closed against the cold" fetchpriority="high">
+        <p class="word" aria-hidden="true"><span>Thand</span></p>
+        <img class="man hand" src="images/hero-hand.webp" srcset="images/hero-hand-s.webp 663w, images/hero-hand.webp 1070w" sizes="(max-width: 760px) 100vw, 70vh" width="1070" height="1265" alt="">
+        <div class="hero-text">
+          <h1 id="hero-title">Winter clothes for men who have to go out anyway</h1>
+          <a class="btn light" href="#/all">Shop the collection</a>
+        </div>
+        <a class="worn" href="#/p/peacoat"><span>He is wearing</span><b>Wool peacoat</b><span data-price="peacoat"></span></a>
       </div>
     </section>
 
-    <section class="temp" id="temp" aria-labelledby="temp-title">
+    <section class="wrap promise" aria-labelledby="promise-title">
+      <h2 id="promise-title">You pay when it reaches your door.</h2>
+      <dl id="promise-list">
+        <div><dt>Cash on delivery</dt><dd>No card and no account. Keep the money ready and give it to the rider.</dd></div>
+        <div><dt>Delivery</dt><dd>Rs 250 anywhere in Pakistan. Free once your bag passes Rs 5,000.</dd></div>
+        <div><dt>Wrong size</dt><dd>We call to check your size before we send it. If it still doesn’t fit, swap it within seven days.</dd></div>
+      </dl>
+    </section>
+
+    <section class="wrap style" aria-labelledby="style-title">
+      <div class="head"><h2 id="style-title">Find your style</h2><a href="#/all" id="see-all">See all pieces</a></div>
+      <div class="pills" id="pills" role="group" aria-label="Kind of clothes"></div>
+      <div class="grid" id="style-grid"></div>
+    </section>
+
+    <section class="cold" id="cold" aria-labelledby="cold-title">
       <div class="wrap">
-        <div class="temp-head">
-          <h2 id="temp-title">How cold is it where you are?</h2>
-          <div class="who" role="group" aria-label="Show clothes for">
-            <button type="button" data-who="women" aria-pressed="true">Women</button><button type="button" data-who="men" aria-pressed="false">Men</button>
-          </div>
+        <div class="cold-top">
+          <div class="cold-say"><h2 id="cold-title">How cold is it outside?</h2><p id="cold-note">Pick a day and we’ll dress you for it.</p></div>
+          <div class="steps" id="steps" role="group" aria-label="Temperature outside"></div>
         </div>
-        <div class="temp-body">
-          <div class="temp-say">
-            <output class="degrees" id="degrees" for="slider">4°</output>
-            <p id="temp-line"></p>
-          </div>
-          <div class="outfit" id="outfit"></div>
-        </div>
-        <div class="ruler">
-          <label class="vh" for="slider">Temperature outside, in degrees Celsius</label>
-          <input id="slider" type="range" min="-2" max="26" step="1" value="4">
-          <div class="marks" id="marks" aria-hidden="true"></div>
-        </div>
+        <div class="look"><p id="look-line" role="status"></p><div class="grid" id="look-grid"></div></div>
       </div>
     </section>
 
-    <section class="new" aria-labelledby="new-title">
-      <div class="wrap head-row"><h2 id="new-title">Just in</h2><a href="#/all">See everything</a></div>
-      <div class="mosaic" id="mosaic"></div>
-    </section>
-
-    <section class="floor" aria-labelledby="floor-title">
-      <div class="wrap floor-grid">
-        <div class="floor-pic">
-          <img src="images/floor.webp" srcset="images/floor-s.webp 992w, images/floor.webp 1804w" sizes="(max-width: 900px) 100vw, 900px" width="1804" height="1329" loading="lazy" alt="Tan boots, a brown belt, folded check trousers, sunglasses and a chalk sweatshirt laid out on a white wooden floor">
-          <div id="pins"></div>
-        </div>
-        <div class="floor-text">
-          <h2 id="floor-title">Everything on this floor is for sale.</h2>
-          <p>Except the floor. We asked.</p>
-          <ol id="floor-list"></ol>
-        </div>
+    <section class="wrap kinds" aria-labelledby="kinds-title">
+      <h2 id="kinds-title">Shop by kind</h2>
+      <div class="mosaic">
+        <a class="k-coats" href="#/coats"><img src="images/cat-coats.webp" srcset="images/cat-coats-s.webp 470w, images/cat-coats.webp 940w" sizes="(max-width: 760px) 100vw, 40vw" width="940" height="1240" loading="lazy" alt=""><span>Coats and jackets</span></a>
+        <a class="k-tailoring" href="#/tailoring"><img src="images/cat-tailoring.webp" srcset="images/cat-tailoring-s.webp 470w, images/cat-tailoring.webp 940w" sizes="(max-width: 760px) 50vw, 30vw" width="940" height="760" loading="lazy" alt=""><span>Tailoring</span></a>
+        <a class="k-knitwear" href="#/knitwear"><img src="images/cat-knitwear.webp" srcset="images/cat-knitwear-s.webp 470w, images/cat-knitwear.webp 940w" sizes="(max-width: 760px) 50vw, 30vw" width="940" height="1240" loading="lazy" alt=""><span>Knitwear</span></a>
+        <a class="k-shoes" href="#/shoes"><img src="images/cat-shoes.webp" srcset="images/cat-shoes-s.webp 550w, images/cat-shoes.webp 1100w" sizes="(max-width: 760px) 100vw, 30vw" width="1100" height="890" loading="lazy" alt=""><span>Shoes</span></a>
       </div>
     </section>
 
-    <section class="how" aria-labelledby="how-title">
-      <div class="wrap">
-        <h2 id="how-title">Pay the rider, not us.</h2>
-        <div class="how-text">
-          <p>Order here or on WhatsApp. We call to check your size, then send it. You pay cash when it reaches your door.</p>
-          <p>Delivery is Rs 250 anywhere in Pakistan, and free once your bag passes Rs 5,000. Wrong size? Swap it within seven days.</p>
+    <section class="wrap" aria-labelledby="rail-title">
+      <div class="rail">
+        <picture><source media="(max-width: 760px)" srcset="images/rail-s.webp"><img src="images/rail.webp" width="1505" height="1048" loading="lazy" alt="T-shirts on white hangers and a canvas bag on a black clothes rail"></picture>
+        <div class="rail-text">
+          <h2 id="rail-title">Rather just send a message?</h2>
+          <p>Fill your bag, then send the whole order on WhatsApp. It arrives already written out.</p>
+          <button class="btn" type="button" data-open="bag">Open your bag</button>
         </div>
       </div>
     </section>
@@ -101,51 +110,46 @@
 </main>
 
 <footer>
-  <div class="wrap foot-grid">
-    <p class="urdu" lang="ur" dir="rtl">ٹھنڈ</p>
-    <div class="foot">
-      <ul><li><a href="#/women">Women</a></li><li><a href="#/men">Men</a></li><li><a href="#/shoes">Shoes</a></li><li><a href="#/sale">Sale</a></li></ul>
-      <ul><li><button type="button" data-open="sizes">Size guide</button></li><li><button type="button" data-open="search">Search</button></li><li><a href="#/saved">Saved</a></li></ul>
-      <div>
-        <p>Thand is an invented brand. The site was designed and built by <a href="../../index.html">Muhammad Sufyan</a> to show what an online shop can look like.</p>
-        <details><summary>Photo credits</summary><p>All photos are CC0, from Unsplash through Wikimedia Commons: Ruthie Martin, Alexandra Gorn, Redd Angelo, Jaelynn Castillo, Alisa Anton, Chelsea Francis, NordWood Themes, freestocks.org, William Stitt, Damir Bosnjak and Victoria Bilsborough. Some labels were removed.</p></details>
-      </div>
-    </div>
+  <div class="wrap foot">
+    <div class="foot-name"><p class="urdu" lang="ur" dir="rtl">ٹھنڈ</p><p>Thand is Urdu for cold. It is also an invented brand. The site was designed and built by <a href="../../index.html">Muhammad Sufyan</a> to show what an online shop can look like.</p></div>
+    <nav aria-label="Clothes"><h2>Clothes</h2><a href="#/coats">Coats and jackets</a><a href="#/tailoring">Tailoring</a><a href="#/knitwear">Knitwear</a><a href="#/shirts">Shirts and tees</a><a href="#/trousers">Trousers</a><a href="#/shoes">Shoes</a><a href="#/extras">Extras</a></nav>
+    <div class="foot-help"><h2>Help</h2><button type="button" data-open="sizes">Size guide</button><button type="button" data-open="search">Search</button><a href="#/saved">Saved pieces</a><a href="#/sale">Sale</a>
+      <details><summary>Photo credits</summary><p>Photos from Burst by Shopify, and from Unsplash through Wikimedia Commons (CC0): Redd Angelo, William Stitt and NordWood Themes. Some were cut out and edited.</p></details></div>
   </div>
 </footer>
 
 <dialog id="menu" class="side left" aria-label="Menu">
-  <button class="close" type="button" data-close>Close</button>
-  <nav aria-label="Menu"><a href="#/women">Women</a><a href="#/men">Men</a><a href="#/shoes">Shoes</a><a href="#/sale">Sale</a><a href="#/all">Everything</a></nav>
-  <div class="menu-foot"><button type="button" data-open="search">Search</button><a href="#/saved">Saved <span data-saved></span></a><button type="button" data-open="sizes">Size guide</button></div>
+  <button class="icon close" type="button" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button>
+  <nav aria-label="Menu"><a href="#/all">Everything</a><a href="#/coats">Coats and jackets</a><a href="#/tailoring">Tailoring</a><a href="#/knitwear">Knitwear</a><a href="#/shirts">Shirts and tees</a><a href="#/trousers">Trousers</a><a href="#/shoes">Shoes</a><a href="#/extras">Extras</a><a href="#/sale">Sale</a></nav>
+  <div class="menu-foot"><button type="button" data-open="search">Search</button><a href="#/saved">Saved</a><button type="button" data-open="sizes">Size guide</button></div>
 </dialog>
 
 <dialog id="search" class="search" aria-label="Search">
   <div class="wrap">
-    <div class="search-bar"><label class="vh" for="q">Search the shop</label><input id="q" type="search" placeholder="Boots, denim, shawl…" autocomplete="off"><button class="close" type="button" data-close>Close</button></div>
+    <div class="search-bar"><label class="vh" for="q">Search the shop</label><svg><use href="#i-search"/></svg><input id="q" type="search" placeholder="Boots, wool, navy" autocomplete="off"><button class="icon close" type="button" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
     <p id="q-note" role="status"></p>
     <div class="grid" id="q-out"></div>
   </div>
 </dialog>
 
 <dialog id="bag" class="side" aria-labelledby="bag-title">
-  <div class="bag-top"><h2 id="bag-title">Your bag</h2><button class="close" type="button" data-close>Close</button></div>
+  <div class="bag-top"><h2 id="bag-title">Your bag</h2><button class="icon close" type="button" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
   <div id="bag-body"></div>
 </dialog>
 
 <dialog id="sizes" class="box" aria-labelledby="sizes-title">
-  <div class="bag-top"><h2 id="sizes-title">Size guide</h2><button class="close" type="button" data-close>Close</button></div>
+  <div class="bag-top"><h2 id="sizes-title">Size guide</h2><button class="icon close" type="button" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
   <p>Measure over a T-shirt. Between two sizes, take the bigger one in winter.</p>
   <div class="tables">
-    <table><caption>Tops and jackets, chest in inches</caption><thead><tr><th>Size</th><th>Women</th><th>Men</th></tr></thead><tbody><tr><td>S</td><td>34</td><td>37</td></tr><tr><td>M</td><td>36</td><td>40</td></tr><tr><td>L</td><td>39</td><td>43</td></tr><tr><td>XL</td><td>42</td><td>46</td></tr></tbody></table>
-    <table><caption>Shoes, foot length in cm</caption><thead><tr><th>EU</th><th>UK</th><th>Length</th></tr></thead><tbody><tr><td>37</td><td>4</td><td>23.5</td></tr><tr><td>39</td><td>6</td><td>25</td></tr><tr><td>41</td><td>7</td><td>26</td></tr><tr><td>43</td><td>9</td><td>27.5</td></tr></tbody></table>
+    <table><caption>Tops and jackets</caption><thead><tr><th>Size</th><th>Chest</th><th>Shoulder</th></tr></thead><tbody><tr><td>S</td><td>37 in, 94 cm</td><td>17 in, 43 cm</td></tr><tr><td>M</td><td>40 in, 102 cm</td><td>18 in, 46 cm</td></tr><tr><td>L</td><td>43 in, 109 cm</td><td>19 in, 48 cm</td></tr><tr><td>XL</td><td>46 in, 117 cm</td><td>20 in, 51 cm</td></tr></tbody></table>
+    <table><caption>Shoes</caption><thead><tr><th>EU</th><th>UK</th><th>US</th><th>Foot length</th></tr></thead><tbody><tr><td>40</td><td>6.5</td><td>7.5</td><td>25.5 cm</td></tr><tr><td>41</td><td>7</td><td>8</td><td>26 cm</td></tr><tr><td>42</td><td>8</td><td>9</td><td>26.5 cm</td></tr><tr><td>43</td><td>9</td><td>10</td><td>27.5 cm</td></tr><tr><td>44</td><td>9.5</td><td>10.5</td><td>28 cm</td></tr></tbody></table>
   </div>
-  <p>Jeans and trousers go by waist in inches.</p>
+  <p>Trousers go by waist in inches. Suits go by chest in inches.</p>
 </dialog>
 
 <p class="toast" id="toast" role="status"></p>
 <noscript><p class="nojs">The shop needs JavaScript to show its products and bag.</p></noscript>
-<script src="products.js" defer></script>
-<script src="shop.js" defer></script>
+<script src="products.js?v=2" defer></script>
+<script src="shop.js?v=2" defer></script>
 </body>
 </html>
