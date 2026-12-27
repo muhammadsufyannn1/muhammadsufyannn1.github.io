@@ -153,21 +153,24 @@ section[id], main[id] { scroll-margin-top: 64px; }
 }
 .project { display: flex; flex-direction: column; gap: 22px; }
 .project:first-child,
-.project:nth-child(4) {
+.project:nth-child(2),
+.project:nth-child(5) {
   display: grid;
   grid-column: 1 / -1;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   align-items: end;
   gap: clamp(24px, 4vw, 56px);
 }
-/* The fourth project is mirrored: text on the left, picture on the right. */
-.project:nth-child(4) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-.project:nth-child(4) .shot { order: 1; }
+/* The second and fifth projects are mirrored: text on the left, picture on the right. */
+.project:nth-child(2),
+.project:nth-child(5) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.project:nth-child(2) .shot,
+.project:nth-child(5) .shot { order: 1; }
 .project .shot { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
 .project .shot { transition: border-color 150ms; }
 .project .shot:hover { border-color: var(--accent); }
 .project img { width: 100%; }
-.project:not(:first-child, :nth-child(4)) img { height: clamp(220px, 27vw, 380px); object-fit: cover; object-position: left top; }
+.project:not(:first-child, :nth-child(2), :nth-child(5)) img { height: clamp(220px, 27vw, 380px); object-fit: cover; object-position: left top; }
 
 .project h3 {
   font-size: clamp(1.75rem, 3.2vw, 2.75rem);
@@ -292,7 +295,8 @@ section[id], main[id] { scroll-margin-top: 64px; }
 .site-footer a:hover { color: var(--text); }
 
 @media (max-width: 760px) {
-  .projects, .project:first-child, .project:nth-child(4), .skills > div, .about, .contact { grid-template-columns: minmax(0, 1fr); }
-  .project:not(:first-child, :nth-child(4)) img { height: auto; }
-  .project:nth-child(4) .shot { order: 0; }
+  .projects, .project:first-child, .project:nth-child(2), .project:nth-child(5), .skills > div, .about, .contact { grid-template-columns: minmax(0, 1fr); }
+  .project:not(:first-child, :nth-child(2), :nth-child(5)) img { height: auto; }
+  .project:nth-child(2) .shot,
+  .project:nth-child(5) .shot { order: 0; }
 }

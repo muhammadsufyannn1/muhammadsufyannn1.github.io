@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thand | Winter clothes, picked by temperature</title>
+<meta name="description" content="A sample online clothing shop by Muhammad Sufyan. Shawls, knits and boots, picked by how cold it is outside.">
+<!-- This shop is made up, so the page stays out of Google. Remove the next line for a real client. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Thand, a sample online clothing shop">
+<meta property="og:description" content="Pick clothes by how cold it is outside. Pay cash at the door or order on WhatsApp.">
+<meta property="og:image" content="https://muhammadsufyannn1.github.io/projects/thand/images/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#view">Skip to the clothes</a>
+
+<p class="sample">This is a sample shop designed and built by <a href="../../index.html">Muhammad Sufyan</a>. Nothing here is really for sale.</p>
+
+<header class="top">
+  <button class="menu-btn" type="button" data-open="menu">Menu</button>
+  <nav class="links" aria-label="Shop">
+    <a href="#/women">Women</a><a href="#/men">Men</a><a href="#/shoes">Shoes</a><a href="#/sale">Sale</a>
+  </nav>
+  <a class="logo" href="#/" aria-label="Thand, home">Thand</a>
+  <div class="tools">
+    <button class="wide" type="button" data-open="search">Search</button>
+    <a class="wide" href="#/saved">Saved <span data-saved></span></a>
+    <button type="button" data-open="bag">Bag <span data-count>0</span></button>
+  </div>
+</header>
+
+<main id="view" tabindex="-1">
+  <div id="home">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-back" src="images/hero.webp" width="2074" height="1455" alt="A woman wrapped in a long striped shawl, looking out over blue hills" fetchpriority="high">
+      <h1 id="hero-title"><span>Thand</span> <span>hai.</span></h1>
+      <img class="hero-front" src="images/hero-front.webp" width="2074" height="1455" alt="">
+      <div class="hero-foot">
+        <p>Shawls, knits and boots for a proper Potohar winter.</p>
+        <div class="row"><a class="btn light" href="#/women">Shop women</a><a class="btn light" href="#/men">Shop men</a></div>
+      </div>
+    </section>
+
+    <section class="temp" id="temp" aria-labelledby="temp-title">
+      <div class="wrap">
+        <div class="temp-head">
+          <h2 id="temp-title">How cold is it where you are?</h2>
+          <div class="who" role="group" aria-label="Show clothes for">
+            <button type="button" data-who="women" aria-pressed="true">Women</button><button type="button" data-who="men" aria-pressed="false">Men</button>
+          </div>
+        </div>
+        <div class="temp-body">
+          <div class="temp-say">
+            <output class="degrees" id="degrees" for="slider">4°</output>
+            <p id="temp-line"></p>
+          </div>
+          <div class="outfit" id="outfit"></div>
+        </div>
+        <div class="ruler">
+          <label class="vh" for="slider">Temperature outside, in degrees Celsius</label>
+          <input id="slider" type="range" min="-2" max="26" step="1" value="4">
+          <div class="marks" id="marks" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="new" aria-labelledby="new-title">
+      <div class="wrap head-row"><h2 id="new-title">Just in</h2><a href="#/all">See everything</a></div>
+      <div class="mosaic" id="mosaic"></div>
+    </section>
+
+    <section class="floor" aria-labelledby="floor-title">
+      <div class="wrap floor-grid">
+        <div class="floor-pic">
+          <img src="images/floor.webp" srcset="images/floor-s.webp 992w, images/floor.webp 1804w" sizes="(max-width: 900px) 100vw, 900px" width="1804" height="1329" loading="lazy" alt="Tan boots, a brown belt, folded check trousers, sunglasses and a chalk sweatshirt laid out on a white wooden floor">
+          <div id="pins"></div>
+        </div>
+        <div class="floor-text">
+          <h2 id="floor-title">Everything on this floor is for sale.</h2>
+          <p>Except the floor. We asked.</p>
+          <ol id="floor-list"></ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <h2 id="how-title">Pay the rider, not us.</h2>
+        <div class="how-text">
+          <p>Order here or on WhatsApp. We call to check your size, then send it. You pay cash when it reaches your door.</p>
+          <p>Delivery is Rs 250 anywhere in Pakistan, and free once your bag passes Rs 5,000. Wrong size? Swap it within seven days.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div id="page" hidden></div>
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <p class="urdu" lang="ur" dir="rtl">ٹھنڈ</p>
+    <div class="foot">
+      <ul><li><a href="#/women">Women</a></li><li><a href="#/men">Men</a></li><li><a href="#/shoes">Shoes</a></li><li><a href="#/sale">Sale</a></li></ul>
+      <ul><li><button type="button" data-open="sizes">Size guide</button></li><li><button type="button" data-open="search">Search</button></li><li><a href="#/saved">Saved</a></li></ul>
+      <div>
+        <p>Thand is an invented brand. The site was designed and built by <a href="../../index.html">Muhammad Sufyan</a> to show what an online shop can look like.</p>
+        <details><summary>Photo credits</summary><p>All photos are CC0, from Unsplash through Wikimedia Commons: Ruthie Martin, Alexandra Gorn, Redd Angelo, Jaelynn Castillo, Alisa Anton, Chelsea Francis, NordWood Themes, freestocks.org, William Stitt, Damir Bosnjak and Victoria Bilsborough. Some labels were removed.</p></details>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<dialog id="menu" class="side left" aria-label="Menu">
+  <button class="close" type="button" data-close>Close</button>
+  <nav aria-label="Menu"><a href="#/women">Women</a><a href="#/men">Men</a><a href="#/shoes">Shoes</a><a href="#/sale">Sale</a><a href="#/all">Everything</a></nav>
+  <div class="menu-foot"><button type="button" data-open="search">Search</button><a href="#/saved">Saved <span data-saved></span></a><button type="button" data-open="sizes">Size guide</button></div>
+</dialog>
+
+<dialog id="search" class="search" aria-label="Search">
+  <div class="wrap">
+    <div class="search-bar"><label class="vh" for="q">Search the shop</label><input id="q" type="search" placeholder="Boots, denim, shawl…" autocomplete="off"><button class="close" type="button" data-close>Close</button></div>
+    <p id="q-note" role="status"></p>
+    <div class="grid" id="q-out"></div>
+  </div>
+</dialog>
+
+<dialog id="bag" class="side" aria-labelledby="bag-title">
+  <div class="bag-top"><h2 id="bag-title">Your bag</h2><button class="close" type="button" data-close>Close</button></div>
+  <div id="bag-body"></div>
+</dialog>
+
+<dialog id="sizes" class="box" aria-labelledby="sizes-title">
+  <div class="bag-top"><h2 id="sizes-title">Size guide</h2><button class="close" type="button" data-close>Close</button></div>
+  <p>Measure over a T-shirt. Between two sizes, take the bigger one in winter.</p>
+  <div class="tables">
+    <table><caption>Tops and jackets, chest in inches</caption><thead><tr><th>Size</th><th>Women</th><th>Men</th></tr></thead><tbody><tr><td>S</td><td>34</td><td>37</td></tr><tr><td>M</td><td>36</td><td>40</td></tr><tr><td>L</td><td>39</td><td>43</td></tr><tr><td>XL</td><td>42</td><td>46</td></tr></tbody></table>
+    <table><caption>Shoes, foot length in cm</caption><thead><tr><th>EU</th><th>UK</th><th>Length</th></tr></thead><tbody><tr><td>37</td><td>4</td><td>23.5</td></tr><tr><td>39</td><td>6</td><td>25</td></tr><tr><td>41</td><td>7</td><td>26</td></tr><tr><td>43</td><td>9</td><td>27.5</td></tr></tbody></table>
+  </div>
+  <p>Jeans and trousers go by waist in inches.</p>
+</dialog>
+
+<p class="toast" id="toast" role="status"></p>
+<noscript><p class="nojs">The shop needs JavaScript to show its products and bag.</p></noscript>
+<script src="products.js" defer></script>
+<script src="shop.js" defer></script>
+</body>
+</html>
