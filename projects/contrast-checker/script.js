@@ -1,7 +1,7 @@
 const SAVE_KEY = "contrast-checker";
 
 // Both colours are kept as "#RRGGBB". Everything on the page is drawn from this object.
-let colours = { text: "#F4F1FA", back: "#4B2FA8" };
+let colours = { text: "#102326", back: "#70E0B9" };
 
 const $ = (id) => document.getElementById(id);
 
@@ -90,7 +90,9 @@ $("form").addEventListener("submit", (event) => event.preventDefault());
 // ---------- Start ----------
 try {
   const saved = JSON.parse(localStorage.getItem(SAVE_KEY));
-  if (cleanHex(saved.text) && cleanHex(saved.back)) colours = saved;
+  // The violet pair was the old example, so it is not a choice anyone made.
+  const oldExample = saved.text === "#F4F1FA" && saved.back === "#4B2FA8";
+  if (!oldExample && cleanHex(saved.text) && cleanHex(saved.back)) colours = saved;
 } catch { /* nothing saved yet */ }
 fillHexFields();
 draw();
