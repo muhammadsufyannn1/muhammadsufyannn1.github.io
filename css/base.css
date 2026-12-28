@@ -12,17 +12,17 @@
 :root {
   color-scheme: dark;
 
-  --bg: #130f26;
-  --surface: #1e1839;
-  --text: #f6f3ff;
-  --muted: #bcb4dc;
-  --accent: #a08ee6;
-  --accent-hover: #c0b2f5;
-  --violet: #3a2390;
-  --paper: #d6ccf0;
-  --control: #8478b8;
-  --line: #3b3363;
-  --error: #ffb0a8;
+  --bg: #102326;
+  --surface: #1B3336;
+  --text: #E6F1EC;
+  --muted: #A6BCB8;
+  --accent: #70E0B9;
+  --accent-hover: #9CEBCD;
+  --violet: #174247;
+  --paper: #D5EDE4;
+  --control: #779792;
+  --line: #30484A;
+  --error: #FFAAA5;
 
   --font: "Archivo", "Arial Narrow", Arial, sans-serif;
 

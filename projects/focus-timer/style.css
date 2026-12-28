@@ -1,9 +1,9 @@
-/* Violet while you work. The page turns light for the break, so you can tell from across the room. */
+/* Petrol while you work. The page turns light for the break, so you can tell from across the room. */
 .timer {
-  --ink: #f6f3ff;
+  --ink: #E6F1EC;
   --ground: var(--violet);
-  --quiet: #d6ccf0;
-  --edge: #7f6cc9;
+  --quiet: #D5EDE4;
+  --edge: #779792;
   --bar: var(--accent);
   --focus: #ffffff;
   display: flex;
@@ -14,12 +14,12 @@
   transition: background-color 200ms;
 }
 .timer[data-mode="break"] {
-  --ink: #130f26;
+  --ink: #102326;
   --ground: var(--paper);
-  --quiet: #4d4570;
-  --edge: #7a6fa8;
-  --bar: #3a2390;
-  --focus: #3a2390;
+  --quiet: #355951;
+  --edge: #62847B;
+  --bar: #174247;
+  --focus: #174247;
   --error: #b3261e;
 }
 
@@ -45,8 +45,8 @@
 .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .buttons .button.outline { border-color: var(--edge); color: var(--ink); }
 .buttons .button.outline:hover { border-color: var(--ink); }
-#toggle { background: var(--paper); color: #130f26; }
-#toggle:hover { background: #f6f3ff; }
+#toggle { background: var(--paper); color: #102326; }
+#toggle:hover { background: #E6F1EC; }
 .timer[data-mode="break"] #toggle { background: var(--bar); color: #fff; }
 .timer[data-mode="break"] #toggle:hover { background: var(--ink); }
 #toggle { min-width: 120px; }

@@ -1,5 +1,5 @@
 /* Muhammad Sufyan, portfolio.
-   One font, Archivo. Calm dark greys, with violet only for the main button, links and small details. */
+   One font, Archivo. Calm dark greys, with mint only for the main button, links and small details. */
 
 @font-face {
   font-family: "Archivo";
@@ -13,15 +13,15 @@
   color-scheme: dark;
 
   /* Every colour on the page is defined here, once */
-  --bg: #121116;           /* page background, and text on violet buttons */
-  --surface: #1b1922;      /* alternate sections, project blocks, form fields */
-  --border: #2a2733;       /* thin divider lines */
-  --text: #e9e6f0;         /* headings and main text */
-  --muted: #9c97a8;        /* captions and small text, outlines of buttons and fields */
-  --accent: #8f7cc9;       /* main button, links, small details */
-  --accent-hover: #a493d6; /* hover states */
-  --error: #d78f8f;        /* form messages only */
-  --success: #8fb89a;      /* form messages only */
+  --bg: #102326;           /* page background, and text on mint buttons */
+  --surface: #1B3336;      /* alternate sections, project blocks, form fields */
+  --border: #30484A;       /* thin divider lines */
+  --text: #E6F1EC;         /* headings and main text */
+  --muted: #A6BCB8;        /* captions and small text, outlines of buttons and fields */
+  --accent: #70E0B9;       /* main button, links, small details */
+  --accent-hover: #9CEBCD; /* hover states */
+  --error: #FFAAA5;        /* form messages only */
+  --success: #70E0B9;      /* form messages only */
 
   --font: "Archivo", "Arial Narrow", Arial, sans-serif;
 
