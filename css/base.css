@@ -12,17 +12,17 @@
 :root {
   color-scheme: dark;
 
-  --bg: #102326;
-  --surface: #1B3336;
-  --text: #E6F1EC;
-  --muted: #A6BCB8;
-  --accent: #70E0B9;
-  --accent-hover: #9CEBCD;
-  --violet: #174247;
-  --paper: #D5EDE4;
-  --control: #779792;
-  --line: #30484A;
-  --error: #FFAAA5;
+  --bg: #121116;
+  --surface: #1b1922;
+  --text: #e9e6f0;
+  --muted: #a8a3b5;
+  --accent: #b3a4e0;
+  --accent-hover: #cdc2ee;
+  --violet: #30294a;
+  --paper: #e2dcf3;
+  --control: #7d768c;
+  --line: #3a3547;
+  --error: #e59a9a;
 
   --font: "Archivo", "Arial Narrow", Arial, sans-serif;
 
@@ -154,7 +154,7 @@ textarea { display: block; min-height: 140px; resize: vertical; }
 .tool-bar a { display: inline-flex; align-items: center; min-height: 48px; text-underline-offset: 0.25em; }
 .tool-bar a:hover { color: var(--accent-hover); }
 .tool-bar .logo { gap: 14px; font-weight: 700; text-decoration: none; }
-.mark path { fill: none; stroke: var(--accent); stroke-width: 4.5; stroke-miterlimit: 10; }
+.mark path { fill: none; stroke: #8f7cc9; stroke-width: 4.5; stroke-miterlimit: 10; }
 @media (max-width: 420px) { .tool-bar { min-height: 60px; } .tool-bar .logo { gap: 10px; } }
 
 @media (prefers-reduced-motion: reduce) {

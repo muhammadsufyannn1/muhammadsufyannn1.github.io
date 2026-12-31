@@ -1,46 +1,108 @@
 // ---------- Footer year ----------
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// ---------- Copy email button ----------
-const emailLink = document.getElementById("email-link");
-const copyButton = document.getElementById("copy-email");
-const copyStatus = document.getElementById("copy-status");
-let copyTimer;
+// ---------- Phone menu ----------
+const header = document.getElementById("header");
+const menuButton = document.getElementById("menu-button");
 
-copyButton.addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText(emailLink.textContent);
-    showCopyResult("Copied");
-  } catch {
-    // Some browsers block the clipboard. Select the text so it can be copied by hand.
-    window.getSelection().selectAllChildren(emailLink);
-    showCopyResult("Selected, now copy it");
+function setMenu(open) {
+  header.classList.toggle("open", open);
+  menuButton.setAttribute("aria-expanded", String(open));
+  document.getElementById("menu-label").textContent = open ? "Close" : "Menu";
+}
+menuButton.addEventListener("click", () => setMenu(!header.classList.contains("open")));
+// Close it after a link is chosen, after a tap outside, or with the Escape key.
+document.getElementById("menu").addEventListener("click", () => setMenu(false));
+document.addEventListener("click", (event) => {
+  if (!header.contains(event.target)) setMenu(false);
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && header.classList.contains("open")) {
+    setMenu(false);
+    menuButton.focus();
   }
 });
 
-function showCopyResult(message) {
-  copyButton.textContent = message;
-  copyStatus.textContent = message;
-  clearTimeout(copyTimer);
-  copyTimer = setTimeout(() => {
-    copyButton.textContent = "Copy email";
-    copyStatus.textContent = "";
-  }, 2000);
+// ---------- Order demo ----------
+// The dishes and prices are in index.html. This counts them and writes the message.
+const dishes = [...document.querySelectorAll("#demo li")];
+const orderText = document.getElementById("order-text");
+const orderLink = document.getElementById("order-link");
+const rupees = (amount) => "Rs " + amount.toLocaleString("en");
+const countOf = (dish) => Number(dish.querySelector("output").textContent);
+
+function writeOrder() {
+  const chosen = dishes.filter((dish) => countOf(dish) > 0);
+  orderLink.hidden = chosen.length === 0;
+  if (chosen.length === 0) {
+    orderText.textContent = "Nothing here yet. Add a dish and your order is written out in this message.";
+    return;
+  }
+
+  let total = 0;
+  const lines = chosen.map((dish) => {
+    const cost = countOf(dish) * Number(dish.dataset.price);
+    total += cost;
+    return `${countOf(dish)} x ${dish.dataset.name} = ${rupees(cost)}`;
+  });
+  const message = ["Assalam o alaikum Karara, I would like to order:", "", ...lines, "", `Total: ${rupees(total)}`].join("\n");
+  orderText.textContent = message;
+  orderLink.href = "https://wa.me/?text=" + encodeURIComponent(message);
 }
+
+for (const dish of dishes) {
+  dish.addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    const next = countOf(dish) + Number(button.dataset.step);
+    dish.querySelector("output").textContent = Math.min(20, Math.max(0, next));
+    writeOrder();
+  });
+}
+writeOrder();
+
+// ---------- Tools: open one, close the others, show its picture ----------
+const toolButtons = [...document.querySelectorAll("#tools h3 button")];
+
+function openTool(chosen) {
+  for (const button of toolButtons) {
+    const open = button === chosen;
+    button.setAttribute("aria-expanded", String(open));
+    document.getElementById(button.getAttribute("aria-controls")).hidden = !open;
+    document.getElementById("shot-" + button.dataset.shot).hidden = !open;
+  }
+}
+for (const button of toolButtons) button.addEventListener("click", () => openTool(button));
+openTool(toolButtons[0]);
 
 // ---------- Contact form ----------
 // Without JavaScript the browser checks the fields and Formspree shows its own page.
 const form = document.getElementById("contact-form");
 const formStatus = document.getElementById("form-status");
 const sendButton = form.querySelector("button");
-const fields = [...form.querySelectorAll("input, textarea")];
+const fields = [...form.querySelectorAll(".field input, .field textarea")];
 const emptyMessages = {
   name: "Please write your name.",
   email: "Please write your email, so I can reply.",
-  message: "Please write a message.",
+  message: "Please write a line about your business.",
 };
 
 form.noValidate = true; // we show our own messages instead of the browser's
+
+// The message in the bubble is exactly what is sent.
+function writeMessage() {
+  const answers = new FormData(form);
+  return ["Hi Sufyan,", `I need ${answers.get("need")}.`, answers.get("message").trim(), answers.get("name").trim()]
+    .filter(Boolean)
+    .join("\n\n");
+}
+
+function showMessage() {
+  document.getElementById("preview-subject").textContent = "I need " + new FormData(form).get("need");
+  document.getElementById("preview-text").textContent = writeMessage();
+}
+form.addEventListener("input", showMessage);
+showMessage();
 
 // Shows a message under the field when something is wrong. Returns true when it is fine.
 function checkField(field) {
@@ -67,19 +129,23 @@ form.addEventListener("submit", async (event) => {
   const wrong = fields.filter((field) => !checkField(field));
   if (wrong.length > 0) return wrong[0].focus();
 
+  const answers = new FormData(form);
+  answers.set("message", writeMessage());
+
   sendButton.disabled = true;
   sendButton.textContent = "Sending";
   try {
     const response = await fetch(form.action, {
       method: "POST",
-      body: new FormData(form),
+      body: answers,
       headers: { Accept: "application/json" },
     });
     // Only say "sent" when Formspree confirms it.
     if (!response.ok) throw new Error("Formspree answered " + response.status);
     form.reset();
-    formStatus.textContent = "Your message was sent. Thank you.";
+    showMessage();
     formStatus.dataset.state = "sent"; // only sets the colour of the message
+    formStatus.textContent = "Your message was sent. Thank you.";
   } catch {
     // The text stays in the form, so nothing has to be typed again.
     formStatus.dataset.state = "failed";
@@ -88,46 +154,3 @@ form.addEventListener("submit", async (event) => {
   sendButton.disabled = false;
   sendButton.textContent = "Send message";
 });
-
-// ---------- Phone menu ----------
-const header = document.getElementById("header");
-const menuButton = document.getElementById("menu-button");
-
-function setMenu(open) {
-  header.classList.toggle("open", open);
-  menuButton.setAttribute("aria-expanded", String(open));
-  menuButton.textContent = open ? "Close" : "Menu";
-}
-menuButton.addEventListener("click", () => setMenu(!header.classList.contains("open")));
-document.getElementById("menu").addEventListener("click", () => setMenu(false));
-document.addEventListener("click", (event) => {
-  if (!header.contains(event.target)) setMenu(false);
-});
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && header.classList.contains("open")) {
-    setMenu(false);
-    menuButton.focus();
-  }
-});
-
-// ---------- Header: underline the section being read ----------
-const links = document.querySelectorAll("#menu a");
-
-const observer = new IntersectionObserver((entries) => {
-  for (const entry of entries) {
-    const link = document.querySelector(`#menu a[href="#${entry.target.id}"]`);
-    if (entry.isIntersecting) link.setAttribute("aria-current", "true");
-    else link.removeAttribute("aria-current");
-  }
-}, { rootMargin: "-45% 0px -54% 0px" }); // a thin line across the middle of the screen
-
-links.forEach((link) => observer.observe(document.querySelector(link.getAttribute("href"))));
-
-// ---------- Header: lighter at the top, page colour once the first block has scrolled away ----------
-const hero = document.getElementById("top");
-function paintHeader() {
-  header.classList.toggle("past", hero.getBoundingClientRect().bottom < header.offsetHeight);
-}
-paintHeader();
-window.addEventListener("scroll", paintHeader, { passive: true });
-window.addEventListener("resize", paintHeader);
