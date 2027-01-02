@@ -1,5 +1,5 @@
 /* Shared by the three tools: colours, font, buttons, fields and the top bar.
-   The colours match the portfolio page in css/style.css. */
+   The dark colours match the portfolio page in css/style.css. The green is only for the tools. */
 
 @font-face {
   font-family: "Archivo";
@@ -12,23 +12,24 @@
 :root {
   color-scheme: dark;
 
-  --bg: #121116;
-  --surface: #1b1922;
-  --text: #e9e6f0;
-  --muted: #a8a3b5;
-  --accent: #b3a4e0;
-  --accent-hover: #cdc2ee;
-  --violet: #30294a;
-  --paper: #e2dcf3;
-  --control: #7d768c;
-  --line: #3a3547;
+  --bg: #14130f;
+  --surface: #201e19;
+  --text: #f2efe6;
+  --muted: #aaa598;
+  --button: #f2efe6;       /* main button, the same as on the portfolio */
+  --button-hover: #d3cebf;
+  --accent: #a9c9b4;       /* important numbers, such as money left */
+  --green: #1f3b31;        /* the focus timer's background */
+  --paper: #ece8dc;
+  --control: #7f7a6e;
+  --line: #38352e;
   --error: #e59a9a;
 
   --font: "Archivo", "Arial Narrow", Arial, sans-serif;
 
   /* Page margin. On very wide screens it grows so the content stays centred. */
   --m: max(clamp(20px, 4vw, 56px), calc((100vw - 1364px) / 2));
-  --focus: var(--accent);
+  --focus: var(--text);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -102,7 +103,7 @@ main { flex: 1; min-width: 0; }
   padding: 10px 22px;
   border: 1px solid transparent;
   border-radius: 3px;
-  background: var(--accent);
+  background: var(--button);
   color: var(--bg);
   font: 600 1rem/1.2 var(--font);
   text-align: center;
@@ -110,7 +111,7 @@ main { flex: 1; min-width: 0; }
   cursor: pointer;
   transition: background-color 150ms, border-color 150ms, color 150ms, transform 150ms;
 }
-.button:hover { background: var(--accent-hover); }
+.button:hover { background: var(--button-hover); }
 .button:active { transform: translateY(1px); }
 .button:disabled { opacity: 0.5; cursor: not-allowed; }
 
@@ -152,9 +153,9 @@ textarea { display: block; min-height: 140px; resize: vertical; }
   border-bottom: 1px solid var(--line);
 }
 .tool-bar a { display: inline-flex; align-items: center; min-height: 48px; text-underline-offset: 0.25em; }
-.tool-bar a:hover { color: var(--accent-hover); }
+.tool-bar a:hover { color: var(--button-hover); }
 .tool-bar .logo { gap: 14px; font-weight: 700; text-decoration: none; }
-.mark path { fill: none; stroke: #8f7cc9; stroke-width: 4.5; stroke-miterlimit: 10; }
+.mark path { fill: none; stroke: var(--button); stroke-width: 4.5; stroke-miterlimit: 10; }
 @media (max-width: 420px) { .tool-bar { min-height: 60px; } .tool-bar .logo { gap: 10px; } }
 
 @media (prefers-reduced-motion: reduce) {

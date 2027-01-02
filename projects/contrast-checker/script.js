@@ -1,7 +1,7 @@
 const SAVE_KEY = "contrast-checker";
 
 // Both colours are kept as "#RRGGBB". Everything on the page is drawn from this object.
-let colours = { text: "#121116", back: "#B3A4E0" };
+let colours = { text: "#14130F", back: "#A9C9B4" };
 
 const $ = (id) => document.getElementById(id);
 
@@ -76,7 +76,7 @@ for (const name of ["text", "back"]) {
   // Only complain once the person has finished typing.
   $(name + "-hex").addEventListener("change", (event) => {
     if (cleanHex(event.target.value)) event.target.value = colours[name];
-    else setError(name, "Use a hex colour like #a08ee6.");
+    else setError(name, "Use a hex colour like #1f3b31.");
   });
 }
 
@@ -91,7 +91,7 @@ $("form").addEventListener("submit", (event) => event.preventDefault());
 try {
   const saved = JSON.parse(localStorage.getItem(SAVE_KEY));
   // These pairs were earlier examples, so they are not a choice anyone made.
-  const oldExample = ["#F4F1FA #4B2FA8", "#102326 #70E0B9"].includes(saved.text + " " + saved.back);
+  const oldExample = ["#F4F1FA #4B2FA8", "#102326 #70E0B9", "#121116 #B3A4E0"].includes(saved.text + " " + saved.back);
   if (!oldExample && cleanHex(saved.text) && cleanHex(saved.back)) colours = saved;
 } catch { /* nothing saved yet */ }
 fillHexFields();

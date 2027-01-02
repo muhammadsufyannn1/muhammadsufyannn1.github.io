@@ -35,7 +35,7 @@ function writeOrder() {
   const chosen = dishes.filter((dish) => countOf(dish) > 0);
   orderLink.hidden = chosen.length === 0;
   if (chosen.length === 0) {
-    orderText.textContent = "Nothing here yet. Add a dish and your order is written out in this message.";
+    orderText.textContent = "Nothing here yet. Add a dish and your order is written out here.";
     return;
   }
 
@@ -61,26 +61,12 @@ for (const dish of dishes) {
 }
 writeOrder();
 
-// ---------- Tools: open one, close the others, show its picture ----------
-const toolButtons = [...document.querySelectorAll("#tools h3 button")];
-
-function openTool(chosen) {
-  for (const button of toolButtons) {
-    const open = button === chosen;
-    button.setAttribute("aria-expanded", String(open));
-    document.getElementById(button.getAttribute("aria-controls")).hidden = !open;
-    document.getElementById("shot-" + button.dataset.shot).hidden = !open;
-  }
-}
-for (const button of toolButtons) button.addEventListener("click", () => openTool(button));
-openTool(toolButtons[0]);
-
 // ---------- Contact form ----------
 // Without JavaScript the browser checks the fields and Formspree shows its own page.
 const form = document.getElementById("contact-form");
 const formStatus = document.getElementById("form-status");
 const sendButton = form.querySelector("button");
-const fields = [...form.querySelectorAll(".field input, .field textarea")];
+const fields = [...form.querySelectorAll("input, textarea")];
 const emptyMessages = {
   name: "Please write your name.",
   email: "Please write your email, so I can reply.",
@@ -89,20 +75,13 @@ const emptyMessages = {
 
 form.noValidate = true; // we show our own messages instead of the browser's
 
-// The message in the bubble is exactly what is sent.
+// Puts the answers together as one message.
 function writeMessage() {
   const answers = new FormData(form);
   return ["Hi Sufyan,", `I need ${answers.get("need")}.`, answers.get("message").trim(), answers.get("name").trim()]
     .filter(Boolean)
     .join("\n\n");
 }
-
-function showMessage() {
-  document.getElementById("preview-subject").textContent = "I need " + new FormData(form).get("need");
-  document.getElementById("preview-text").textContent = writeMessage();
-}
-form.addEventListener("input", showMessage);
-showMessage();
 
 // Shows a message under the field when something is wrong. Returns true when it is fine.
 function checkField(field) {
@@ -143,7 +122,6 @@ form.addEventListener("submit", async (event) => {
     // Only say "sent" when Formspree confirms it.
     if (!response.ok) throw new Error("Formspree answered " + response.status);
     form.reset();
-    showMessage();
     formStatus.dataset.state = "sent"; // only sets the colour of the message
     formStatus.textContent = "Your message was sent. Thank you.";
   } catch {
